@@ -294,3 +294,22 @@ a.dty-testimonials__card:focus-visible { outline: 2px solid var(--dty-blue); out
 .dty-hero__actions { animation-delay: 0.32s; }
 .dty-hero__trust { animation-delay: 0.38s; }
 .dty-hero__stats { animation-delay: 0.44s; }
+
+/* ---- Reduced motion: the global kill-switch freezes the marquee/testimonial
+   tracks mid-loop (translateX(-50%)). Neutralize the animation entirely and
+   let the rows scroll natively so every item stays reachable. ---- */
+@media (prefers-reduced-motion: reduce) {
+  .dty-marquee__track,
+  .dty-testimonials__track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+  .dty-marquee,
+  .dty-testimonials__scroll {
+    overflow-x: auto;
+  }
+  .dty-testimonials__scroll {
+    mask-image: none;
+  }
+}

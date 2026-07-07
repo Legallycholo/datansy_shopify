@@ -100,7 +100,9 @@
       {%- if collection.products.size > 0 -%}
         <div class="dty-collection__grid">
           {%- for product in collection.products -%}
-            {% render 'dty-product-card', product: product, show_quick_add: section.settings.show_quick_add %}
+            {%- assign reveal_delay = forloop.index0 | modulo: 6 -%}
+            {%- capture reveal_class -%}dty-reveal dty-reveal--delay-{{ reveal_delay }}{%- endcapture -%}
+            {% render 'dty-product-card', product: product, show_quick_add: section.settings.show_quick_add, class: reveal_class %}
           {%- endfor -%}
         </div>
 

@@ -179,7 +179,7 @@
 .dty-product-tabs__panel.is-active { display: block; }
 
 /* ---- Sticky ATC bar (mobile) ---- */
-.dty-product-sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: var(--dty-white); border-top: 1px solid var(--dty-border); box-shadow: 0 -4px 20px rgba(var(--dty-dark-rgb),0.12); padding: var(--space-3) var(--space-4); transform: translateY(100%); transition: transform 0.3s ease; }
+.dty-product-sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: var(--dty-white); border-top: 1px solid var(--dty-border); box-shadow: 0 -4px 20px rgba(var(--dty-dark-rgb),0.12); padding: var(--space-3) var(--space-4); transform: translateY(100%); transition: transform 0.45s var(--ease-spring); }
 .dty-product-sticky.is-visible { transform: translateY(0); }
 @media (min-width: 1024px) { .dty-product-sticky { display: none; } }
 .dty-product-sticky__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); max-width: var(--page-width); margin: 0 auto; }
@@ -271,3 +271,5 @@ body.dty-lightbox-open { overflow: hidden; }
 /* Unbranded express-checkout button goes neutral-dark so the orange ATC stays the single accent */
 .dty-product-form__actions .shopify-payment-button__button--unbranded { background: var(--dty-dark); color: var(--dty-white); }
 .dty-product-form__actions .shopify-payment-button__button--unbranded:hover { background: var(--dty-stone); }
+/* ATC success feedback */
+.dty-product-form__submit.is-added { background: #16a34a; }

@@ -521,6 +521,33 @@ img.dty-img-broken {
 .dty-exit-popup__copied.is-visible { opacity: 1; }
 .dty-exit-popup__cta { width: 100%; padding: var(--space-4); font-size: var(--text-base); }
 
+/* ---- Skeleton loading primitive (transform-based highlight, 60fps-safe) ---- */
+.dty-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--dty-gray);
+  border-radius: var(--radius-md);
+}
+
+.dty-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: dty-skeleton-sweep 1.4s ease infinite;
+}
+
+@keyframes dty-skeleton-sweep {
+  100% { transform: translateX(100%); }
+}
+
+/* Without JS the reveal observer never runs — content must stay visible. */
+html.no-js .dty-reveal {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---- Prefers-reduced-motion ---- */
 @media (prefers-reduced-motion: reduce) {
   *,

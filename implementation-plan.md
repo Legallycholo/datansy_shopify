@@ -36,7 +36,7 @@ sentence-case CTAs, calm motion. The work is largely subtractive.
 | 3 | Homepage restructure & restyle | L | ✅ Done (index.json reorder deferred to Phase 9) |
 | 4 | Product page: honest urgency + premium restyle | L | ✅ Done |
 | 5 | Collection, search, cart (defect fixes + restyle) | M | ✅ Done (search skeletons land with Phase 6 primitive) |
-| 6 | Motion system | M | ⬜ |
+| 6 | Motion system | M | ✅ Done |
 | 7 | Performance (fonts, icon subset, logos, CSS requests) | S-M | ⬜ |
 | 8 | Accessibility | M | ⬜ |
 | 9 | QA, `index.json` reorder, rebase, push | S | ⬜ |
@@ -57,7 +57,7 @@ Motion/perf/a11y trail page work so they run against final markup.
 | 7 | Heavy PNG logos/favicons (79/34/32/20 KB) | `assets/` | 7 | ⬜ |
 | 8 | 8 render-blocking stylesheets | `layout/theme.liquid` | 7 | ⬜ |
 | 9 | Amber `#F59E0B` fails text contrast on white | palette-wide | 1+8 | ⬜ |
-| 10 | Marquee/testimonials freeze mid-loop under reduced motion | `dty-home.css` | 6 | ⬜ |
+| 10 | Marquee/testimonials freeze mid-loop under reduced motion | `dty-home.css` | 6 | ✅ Fixed |
 | 11 | Cart drawer hardcodes `'$50.000'` | `dty-cart-drawer.liquid` | 5 | ✅ Fixed |
 
 ## Risks & mitigations

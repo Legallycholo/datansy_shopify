@@ -427,6 +427,12 @@
                 currency: window.Shopify && window.Shopify.currency && window.Shopify.currency.active || 'CLP'
               });
             }
+            /* Success micro-feedback: brief checkmark before the label restores */
+            if (submit) {
+              submit.classList.add('is-added');
+              if (submitLabel) submitLabel.textContent = '✓ Agregado';
+              else submit.textContent = '✓ Agregado';
+            }
             if (window.dtyCart) {
               window.dtyCart.refresh();
               if (window.dtySettings.cartType === 'drawer') window.dtyCart.open();
@@ -436,11 +442,14 @@
             form.submit();
           })
           .finally(function () {
-            if (submit) {
-              submit.disabled = false;
-              if (submitLabel) submitLabel.textContent = originalText;
-              else submit.textContent = originalText;
-            }
+            setTimeout(function () {
+              if (submit) {
+                submit.disabled = false;
+                submit.classList.remove('is-added');
+                if (submitLabel) submitLabel.textContent = originalText;
+                else submit.textContent = originalText;
+              }
+            }, 1200);
           });
       });
     }

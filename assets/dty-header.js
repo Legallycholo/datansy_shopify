@@ -208,6 +208,16 @@
         }
 
         debounceTimer = setTimeout(function () {
+          /* Skeleton rows while the first query is in flight (later queries
+             keep the previous results on screen until fresh ones arrive) */
+          if (!results.innerHTML.trim()) {
+            var skeletonRow = '<div class="dty-predictive-search__skeleton">' +
+              '<span class="dty-skeleton dty-skeleton--thumb"></span>' +
+              '<span class="dty-skeleton dty-skeleton--line"></span>' +
+              '</div>';
+            results.innerHTML = skeletonRow + skeletonRow + skeletonRow;
+            results.classList.add('is-visible');
+          }
           fetch(settings.routes.predictiveSearchUrl + '?q=' + encodeURIComponent(query) + '&resources[type]=product&resources[limit]=6&section_id=predictive-search')
             .then(function (r) { return r.text(); })
             .then(function (html) {
@@ -249,6 +259,17 @@
     cartDrawer.classList.add('is-open');
     if (cartOverlay) cartOverlay.classList.add('is-active');
     document.body.classList.add('drawer-open');
+
+    /* Skeleton rows until the first /cart.js render lands */
+    var body = cartDrawer.querySelector('[data-cart-body]');
+    if (body && !body.querySelector('.dty-cart-drawer__item') && !body.dataset.rendered) {
+      var skeletonRow = '<div class="dty-cart-drawer__skeleton-row">' +
+        '<span class="dty-skeleton dty-cart-drawer__skeleton-img"></span>' +
+        '<span class="dty-skeleton dty-cart-drawer__skeleton-line"></span>' +
+        '</div>';
+      body.innerHTML = skeletonRow + skeletonRow;
+    }
+
     refreshCart();
   }
 
@@ -303,6 +324,8 @@
     var body = document.querySelector('[data-cart-body]');
     var footer = document.querySelector('[data-cart-footer]');
     if (!body) return;
+
+    body.dataset.rendered = '1';
 
     updateCartCount(cart.item_count);
     updateShippingBar(cart.total_price);
@@ -474,17 +497,32 @@
     });
   }
 
-  /* ---- Scroll-based header enhancement ---- */
+  /* ---- Scroll-based header enhancement ----
+     .is-scrolled drives the desktop condense state (smaller logo/padding);
+     .is-hidden hides the bar on downward scroll on mobile (CSS gates it to
+     <1024px) and reveals it again on any upward scroll. */
   function initHeaderScroll() {
     var header = document.querySelector('.dty-header');
     if (!header) return;
 
+    var lastY = window.scrollY;
+    var reduced = window.dtyUtils.prefersReducedMotion();
+
     window.addEventListener('scroll', function () {
-      if (window.scrollY > 8) {
-        header.classList.add('is-scrolled');
+      var y = window.scrollY;
+
+      header.classList.toggle('is-scrolled', y > 8);
+
+      if (!reduced && !document.body.classList.contains('drawer-open')) {
+        if (y > lastY && y > 160) {
+          header.classList.add('is-hidden');
+        } else if (y < lastY) {
+          header.classList.remove('is-hidden');
+        }
       } else {
-        header.classList.remove('is-scrolled');
+        header.classList.remove('is-hidden');
       }
+      lastY = y;
     }, { passive: true });
   }
 

@@ -69,7 +69,7 @@
 ## Phase 5 — Collection, search, cart
 
 - [x] Collection: neutral filter chips, quiet sort pill, minimal pagination
-- [ ] Predictive search: new tokens + skeleton rows (skeleton lands with Phase 6 primitive)
+- [x] Predictive search: new tokens + skeleton rows (skeleton lands with Phase 6 primitive)
 - [x] Cart page: threshold `| default: 50000` (defect #2)
 - [x] Cart page: discount form → `/discount/CODE?redirect=/cart` + honest label (defect #1)
 - [x] Cart drawer: Liquid-computed initial shipping state (defect #11)
@@ -78,12 +78,12 @@
 
 ## Phase 6 — Motion
 
-- [ ] Reveals: all homepage sections, collection grid stagger, PDP info column
-- [ ] Drawer spring easing (`0.45s var(--ease-spring)`)
-- [ ] Sticky header condense state; mobile hide-on-scroll-down
-- [ ] `.dty-skeleton` primitive (transform-based)
-- [ ] ATC micro-feedback (checkmark + scale)
-- [ ] Marquee/testimonials reduced-motion fix (defect #10)
+- [x] Reveals: all homepage sections, collection grid stagger, PDP info column
+- [x] Drawer spring easing (`0.45s var(--ease-spring)`)
+- [x] Sticky header condense state; mobile hide-on-scroll-down
+- [x] `.dty-skeleton` primitive (transform-based)
+- [x] ATC micro-feedback (checkmark + scale)
+- [x] Marquee/testimonials reduced-motion fix (defect #10)
 
 ## Phase 7 — Performance
 
