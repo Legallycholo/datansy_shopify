@@ -87,12 +87,12 @@
 
 ## Phase 7 — Performance
 
-- [ ] Merge `bodegas.css` into `dty-base.css` (8 → 7 sheets)
-- [ ] Trim Google Fonts weights post-audit
-- [ ] Material Symbols `icon_names=` subsetting
-- [ ] Compress logo/favicon PNGs (defect #7)
-- [ ] Image attribute audit (widths/sizes/loading/dimensions)
-- [ ] Re-verify PDP LCP preload vs final gallery sizes
+- [x] Merge `bodegas.css` into `dty-base.css` (8 → 7 sheets)
+- [x] Trim Google Fonts weights post-audit
+- [x] Material Symbols `icon_names=` subsetting
+- [x] Compress logo/favicon PNGs (defect #7)
+- [x] Image attribute audit (widths/sizes/loading/dimensions)
+- [x] Re-verify PDP LCP preload vs final gallery sizes
 
 ## Phase 8 — Accessibility
 

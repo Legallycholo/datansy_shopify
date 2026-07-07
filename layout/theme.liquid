@@ -39,11 +39,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700&display=swap">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700&display=swap" rel="stylesheet"></noscript>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"></noscript>
+  {%- comment -%}
+    Fonts are trimmed to the weights actually used (audit: Phase 7 of
+    implementation-plan.md). Material Symbols is subset via icon_names to the
+    glyphs referenced in the theme — if you add a NEW icon name anywhere
+    (sections, settings, JS), append it to the icon_names list below.
+  {%- endcomment -%}
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@700&display=swap" rel="stylesheet"></noscript>
+  {%- assign icon_names = 'arrow_back,arrow_forward,arrow_upward,bolt,call,chat,chevron_left,chevron_right,close,content_copy,devices,expand_more,factory,flight_takeoff,grid_view,headphones,help_outline,hub,inventory,laptop_mac,local_offer,local_shipping,location_on,lock,mail,menu,person,photo_camera,priority_high,public,redeem,replay,sailing,schedule,search,sell,shopping_cart,smartphone,sports_esports,star,tune,verified,watch,workspace_premium' -%}
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names={{ icon_names }}&display=block" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names={{ icon_names }}&display=block" rel="stylesheet"></noscript>
 
   {%- if template.name == 'product' and product.featured_media -%}
     <link
@@ -59,7 +66,6 @@
   {{ 'dty-base.css' | asset_url | stylesheet_tag }}
   {{ 'dty-header.css' | asset_url | stylesheet_tag }}
   {{ 'dty-footer.css' | asset_url | stylesheet_tag }}
-  {{ 'bodegas.css' | asset_url | stylesheet_tag }}
 
   {%- if template.name == 'index' or template.name == 'collection' or template.name == 'search' or template.name == 'list-collections' or template.name == 'product' -%}
     {{ 'dty-catalog.css' | asset_url | stylesheet_tag }}
