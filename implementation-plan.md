@@ -39,7 +39,7 @@ sentence-case CTAs, calm motion. The work is largely subtractive.
 | 6 | Motion system | M | ✅ Done |
 | 7 | Performance (fonts, icon subset, logos, CSS requests) | S-M | ✅ Done |
 | 8 | Accessibility | M | ✅ Done |
-| 9 | QA, `index.json` reorder, rebase, push | S | ⬜ |
+| 9 | QA, `index.json` reorder, rebase, push | S | ✅ Done |
 
 Dependency chain: 0 → 1 → 2 → {3, 4, 5} → 6 → 7 → 8 → 9.
 Motion/perf/a11y trail page work so they run against final markup.
@@ -50,7 +50,7 @@ Motion/perf/a11y trail page work so they run against final markup.
 |---|---|---|---|---|
 | 1 | Non-functional cart discount form | `sections/main-cart.liquid:69-75` | 5 | ✅ Fixed |
 | 2 | Free-shipping threshold missing `default: 50000` | `sections/main-cart.liquid:19` | 5 | ✅ Fixed |
-| 3 | `cart.items_count` locale key — verified present; verify render only | `es.default.json:65` | 9 | ⬜ |
+| 3 | `cart.items_count` locale key — verified present; verify render only | `es.default.json:65` | 9 | ✅ Verified |
 | 4 | Fake viewer count (`viewer_base`) | `main-product.liquid` | 4 | ✅ Fixed |
 | 5 | Placeholder review stars ("127 reseñas") | `main-product.liquid` | 4 | ✅ Fixed |
 | 6 | Dead section `dty-promo-banner.liquid` | unreferenced | 5 | ✅ Fixed |
@@ -79,6 +79,11 @@ Motion/perf/a11y trail page work so they run against final markup.
 - Playwright screenshots at 375/768/1440 (blocked in this environment — see Notes).
 
 ## Notes
+
+- **2026-07-07 (Phase 9):** All QA sweeps clean. `audit-links.mjs` could not reach the live
+  store (network policy) — verified referenced handles via the Shopify Admin API instead:
+  all collections/pages exist. Two content gaps for admin: theme links to `/blogs/noticias`
+  but the only blog is `news` (0 articles); collection `celulares` has 0 products.
 
 - **2026-07-07 (Phase 0):** Baseline `validate-theme.mjs` clean (0 errors, 0 warnings).
   Branch even with `origin/main` at start. Live-site screenshots not capturable from this
