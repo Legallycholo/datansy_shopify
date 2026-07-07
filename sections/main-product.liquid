@@ -69,16 +69,6 @@
               <h1 class="dty-product-info__title">{{ product.title }}</h1>
             </div>
 
-          {%- when 'reviews' -%}
-            {%- if block.settings.show_placeholder_reviews -%}
-            <div class="dty-product-info__reviews" {{ block.shopify_attributes }}>
-              {% render 'dty-stars', rating: 5 %}
-              {%- if block.settings.review_count != blank -%}
-                <span class="dty-product-card__review-count">({{ block.settings.review_count }})</span>
-              {%- endif -%}
-            </div>
-            {%- endif -%}
-
           {%- when 'price' -%}
             <div class="dty-product-info__price-block" {{ block.shopify_attributes }}>
               <div class="dty-price" data-product-price>
@@ -173,7 +163,7 @@
               {%- else -%}
                 <span class="dty-product-shipping-info__badge">
                   <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-                  Envío gratis sobre $50.000
+                  Envío gratis sobre {% render 'dty-money', amount: threshold_cents %}
                 </span>
               {%- endif -%}
               <span class="dty-product-shipping-info__delivery">
@@ -216,18 +206,36 @@
               </div>
             {%- endform -%}
 
-            {%- comment -%} Urgency / social proof {%- endcomment -%}
-            <div class="dty-urgency" data-urgency>
-              {%- if block.settings.show_urgency -%}
-                <p class="dty-urgency__viewers">
-                  <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
-                  <span data-viewer-count>{{ block.settings.viewer_base | default: 24 }}</span> personas están viendo este producto
-                </p>
-              {%- endif -%}
-              {%- if current_variant.available -%}
-                <p class="dty-urgency__stock">
-                  <span class="material-symbols-outlined" aria-hidden="true">inventory</span>
-                  En Stock — Envío dentro de 24 hrs
+            {%- comment -%}
+              Honest availability signals only: real inventory level when the
+              variant tracks stock, and a real dispatch cutoff computed in
+              America/Santiago by dty-product.js.
+            {%- endcomment -%}
+            {%- assign low_stock = block.settings.low_stock_threshold | default: 5 -%}
+            <div
+              class="dty-urgency"
+              data-urgency
+              data-low-stock="{{ low_stock }}"
+              {% if block.settings.show_cutoff %}data-cutoff-hour="{{ block.settings.cutoff_hour | default: 14 }}"{% endif %}
+            >
+              <p class="dty-urgency__stock" data-stock-status {% unless current_variant.available %}hidden{% endunless %}>
+                {%- assign is_low = false -%}
+                {%- if current_variant.inventory_management != blank and current_variant.inventory_policy != 'continue' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= low_stock -%}
+                  {%- assign is_low = true -%}
+                {%- endif -%}
+                <span class="dty-urgency__dot{% if is_low %} dty-urgency__dot--low{% endif %}" data-stock-dot aria-hidden="true"></span>
+                <span data-stock-text>
+                  {%- if is_low -%}
+                    Quedan {{ current_variant.inventory_quantity }} {% if current_variant.inventory_quantity == 1 %}unidad{% else %}unidades{% endif %} disponibles
+                  {%- else -%}
+                    En stock — listo para despacho
+                  {%- endif -%}
+                </span>
+              </p>
+              {%- if block.settings.show_cutoff -%}
+                <p class="dty-urgency__cutoff" data-shipping-cutoff hidden>
+                  <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                  <span data-shipping-cutoff-text></span>
                 </p>
               {%- endif -%}
             </div>
@@ -265,7 +273,8 @@
                 <span class="material-symbols-outlined dty-trust-badges__icon">local_shipping</span>
                 <div class="dty-trust-badges__text">
                   <strong>Envío a todo Chile</strong>
-                  <span>Gratis sobre $50.000</span>
+                  {%- assign trust_threshold = settings.free_shipping_threshold | default: 50000 | times: 100 -%}
+                  <span>Gratis sobre {% render 'dty-money', amount: trust_threshold %}</span>
                 </div>
               </div>
               <div class="dty-trust-badges__item">
@@ -376,7 +385,8 @@
   <div class="dty-product-sticky__inner">
     <div class="dty-product-sticky__info">
       <span class="dty-product-sticky__price" data-sticky-price>{%- render 'dty-money', amount: current_variant.price -%}</span>
-      <span class="dty-product-sticky__shipping">Envío Gratis</span>
+      {%- assign sticky_threshold = settings.free_shipping_threshold | default: 50000 | times: 100 -%}
+      <span class="dty-product-sticky__shipping" data-sticky-shipping {% if current_variant.price < sticky_threshold %}hidden{% endif %}>Envío Gratis</span>
     </div>
     <button
       type="button"
@@ -415,10 +425,6 @@
   "blocks": [
     { "type": "vendor", "name": "Vendor", "limit": 1 },
     { "type": "title", "name": "Título", "limit": 1 },
-    { "type": "reviews", "name": "Reseñas (placeholder)", "limit": 1, "settings": [
-      { "type": "checkbox", "id": "show_placeholder_reviews", "label": "Mostrar estrellas placeholder", "default": true },
-      { "type": "text", "id": "review_count", "label": "Texto del contador (ej: 127 reseñas)", "default": "127 reseñas" }
-    ] },
     {
       "type": "price",
       "name": "Precio",
@@ -435,8 +441,9 @@
       "settings": [
         { "type": "text", "id": "atc_text", "label": "Texto del botón ATC", "default": "Agregar al Carrito" },
         { "type": "text", "id": "atc_subtext", "label": "Subtexto ATC (después del guión)", "default": "Envío Gratis" },
-        { "type": "checkbox", "id": "show_urgency", "label": "Mostrar social proof (viewers)", "default": true },
-        { "type": "range", "id": "viewer_base", "label": "Base de viewers", "min": 10, "max": 99, "step": 1, "default": 24 }
+        { "type": "range", "id": "low_stock_threshold", "label": "Umbral de stock bajo (unidades reales)", "min": 1, "max": 20, "step": 1, "default": 5, "info": "Muestra 'Quedan X unidades' solo cuando el inventario rastreado es menor o igual a este número." },
+        { "type": "checkbox", "id": "show_cutoff", "label": "Mostrar hora límite de despacho", "default": true },
+        { "type": "range", "id": "cutoff_hour", "label": "Hora límite de despacho (hora de Santiago)", "min": 8, "max": 20, "step": 1, "default": 14 }
       ]
     },
     { "type": "share", "name": "Compartir", "limit": 1 },
@@ -479,7 +486,6 @@
       "blocks": [
         { "type": "vendor" },
         { "type": "title" },
-        { "type": "reviews" },
         { "type": "price" },
         { "type": "variant_picker" },
         { "type": "buy_buttons" },

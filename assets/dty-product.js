@@ -47,11 +47,33 @@
     function setGalleryMainImage(url, alt) {
       if (!mainImage || !url) return;
       var src = shopifyImageAtWidth(url, 800);
-      if (mainImage.getAttribute('src') !== src) {
+      if (mainImage.getAttribute('src') === src) {
+        if (alt != null) mainImage.alt = alt;
+        return;
+      }
+
+      var swap = function () {
         mainImage.src = src;
         mainImage.srcset = buildSrcset(url);
+        if (alt != null) mainImage.alt = alt;
+      };
+
+      if (window.dtyUtils.prefersReducedMotion()) {
+        swap();
+        return;
       }
-      if (alt != null) mainImage.alt = alt;
+
+      /* Crossfade: fade out, swap the source, fade back in once loaded. */
+      var fadeIn = function () {
+        mainImage.classList.remove('is-fading');
+        mainImage.removeEventListener('load', fadeIn);
+      };
+      mainImage.classList.add('is-fading');
+      setTimeout(function () {
+        mainImage.addEventListener('load', fadeIn);
+        swap();
+        setTimeout(fadeIn, 450); /* safety net if load never fires (cached) */
+      }, 160);
     }
 
     function activateGalleryThumb(mediaId) {
@@ -106,9 +128,10 @@
         }
       }
 
+      var threshold = (window.dtySettings.freeShippingThreshold || 50000) * 100;
+
       var shippingInfo = section.querySelector('[data-product-shipping-info]');
       if (shippingInfo) {
-        var threshold = (window.dtySettings.freeShippingThreshold || 50000) * 100;
         var badge = shippingInfo.querySelector('.dty-product-shipping-info__badge');
         if (badge) {
           if (variant.price >= threshold) {
@@ -116,10 +139,15 @@
             badge.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>Envío gratis incluido';
           } else {
             badge.classList.remove('dty-product-shipping-info__badge--free');
-            badge.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>Envío gratis sobre $50.000';
+            badge.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>Envío gratis sobre ' + formatMoney(threshold);
           }
         }
       }
+
+      var stickyShipping = document.querySelector('[data-sticky-shipping]');
+      if (stickyShipping) stickyShipping.hidden = variant.price < threshold;
+
+      updateStockStatus(variant);
 
       var sku = section.querySelector('[data-product-sku]');
       if (sku) sku.textContent = variant.sku ? 'SKU: ' + variant.sku : '';
@@ -148,6 +176,71 @@
 
     function formatMoney(cents) {
       return '$' + Math.round(cents / 100).toLocaleString('es-CL') + ' CLP';
+    }
+
+    /* Honest availability: real inventory only. Shows "Quedan X unidades"
+       when the variant tracks stock and sits at/below the low-stock
+       threshold; otherwise a plain in-stock line. Nothing is fabricated. */
+    function updateStockStatus(variant) {
+      var urgency = section.querySelector('[data-urgency]');
+      if (!urgency) return;
+      var statusEl = urgency.querySelector('[data-stock-status]');
+      if (!statusEl) return;
+      if (!variant || !variant.available) {
+        statusEl.hidden = true;
+        return;
+      }
+      statusEl.hidden = false;
+      var lowStock = parseInt(urgency.dataset.lowStock, 10) || 5;
+      var qty = variant.inventory_quantity;
+      var tracked = variant.inventory_management && variant.inventory_policy !== 'continue';
+      var isLow = !!(tracked && typeof qty === 'number' && qty > 0 && qty <= lowStock);
+      var dotEl = urgency.querySelector('[data-stock-dot]');
+      var textEl = urgency.querySelector('[data-stock-text]');
+      if (dotEl) dotEl.classList.toggle('dty-urgency__dot--low', isLow);
+      if (textEl) {
+        textEl.textContent = isLow
+          ? 'Quedan ' + qty + (qty === 1 ? ' unidad' : ' unidades') + ' disponibles'
+          : 'En stock — listo para despacho';
+      }
+    }
+
+    /* Real dispatch cutoff, computed in the store's timezone. Weekends and
+       after-cutoff hours roll over to the next business day. */
+    function initShippingCutoff() {
+      var urgency = section.querySelector('[data-urgency]');
+      if (!urgency || !urgency.dataset.cutoffHour) return;
+      var wrap = urgency.querySelector('[data-shipping-cutoff]');
+      var textEl = urgency.querySelector('[data-shipping-cutoff-text]');
+      if (!wrap || !textEl) return;
+      var cutoff = parseInt(urgency.dataset.cutoffHour, 10) || 14;
+
+      function render() {
+        try {
+          var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Santiago',
+            hour12: false,
+            hour: 'numeric',
+            weekday: 'short'
+          }).formatToParts(new Date());
+          var get = function (type) {
+            var part = parts.find(function (p) { return p.type === type; });
+            return part ? part.value : '';
+          };
+          var hour = parseInt(get('hour'), 10) % 24;
+          var weekday = get('weekday');
+          var isWeekend = weekday === 'Sat' || weekday === 'Sun';
+          textEl.textContent = (!isWeekend && hour < cutoff)
+            ? 'Pídelo antes de las ' + cutoff + ':00 y se despacha hoy'
+            : 'Pídelo ahora y se despacha el próximo día hábil';
+          wrap.hidden = false;
+        } catch (e) {
+          /* Intl timezone unsupported — leave the line hidden. */
+        }
+      }
+
+      render();
+      setInterval(render, 60000);
     }
 
     section.querySelectorAll('[data-option-input]').forEach(function (input) {
@@ -375,17 +468,7 @@
       }
     }
 
-    /* Social proof: fluctuate viewer count */
-    var viewerEl = section.querySelector('[data-viewer-count]');
-    if (viewerEl) {
-      var base = parseInt(viewerEl.textContent, 10) || 24;
-      setInterval(function () {
-        var delta = Math.floor(Math.random() * 7) - 3;
-        var next = Math.max(base - 8, Math.min(base + 12, parseInt(viewerEl.textContent, 10) + delta));
-        viewerEl.textContent = next;
-      }, 4000);
-    }
-
+    initShippingCutoff();
     updateVariant(findVariant());
   }
 

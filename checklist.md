@@ -55,16 +55,16 @@
 
 ## Phase 4 — Product page
 
-- [ ] Delete placeholder `reviews` block (markup + schema + preset)
-- [ ] Delete fake viewer count (`show_urgency`, `viewer_base`)
-- [ ] Update `templates/product.json` in same commit
-- [ ] Real stock indicator (inventory-tracked, `low_stock_threshold` setting, per-variant)
-- [ ] Shipping cutoff (`cutoff_hour` setting, America/Santiago via `Intl.DateTimeFormat`)
-- [ ] Gallery crossfade (200ms opacity); thumb active ring; quiet glass arrows
-- [ ] Buy area: ATC only orange element; payment button neutral-dark; hairline stepper
-- [ ] Fix hardcoded `$50.000` strings → derive from `settings.free_shipping_threshold`
-- [ ] Trust/FAQ/tabs → hairline-divider lists; smooth `<details>` chevron
-- [ ] Frozen API untouched: `data-option-*`, product JSON script, `#vitals-product-reviews`
+- [x] Delete placeholder `reviews` block (markup + schema + preset)
+- [x] Delete fake viewer count (`show_urgency`, `viewer_base`)
+- [x] Update `templates/product.json` in same commit
+- [x] Real stock indicator (inventory-tracked, `low_stock_threshold` setting, per-variant)
+- [x] Shipping cutoff (`cutoff_hour` setting, America/Santiago via `Intl.DateTimeFormat`)
+- [x] Gallery crossfade (200ms opacity); thumb active ring; quiet glass arrows
+- [x] Buy area: ATC only orange element; payment button neutral-dark; hairline stepper
+- [x] Fix hardcoded `$50.000` strings → derive from `settings.free_shipping_threshold`
+- [x] Trust/FAQ/tabs → hairline-divider lists; smooth `<details>` chevron
+- [x] Frozen API untouched: `data-option-*`, product JSON script, `#vitals-product-reviews`
 
 ## Phase 5 — Collection, search, cart
 
