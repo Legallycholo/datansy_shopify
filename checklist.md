@@ -1,0 +1,133 @@
+# Transformation Checklist — single source of truth
+
+> Living document. `[x]` = done, `[ ]` = pending, `[-]` = skipped/blocked (reason inline).
+> Plan: [`implementation-plan.md`](implementation-plan.md).
+
+## Phase 0 — Baseline & scaffolding
+
+- [x] `validate-theme.mjs` baseline run — 0 errors, 0 warnings
+- [x] Branch state checked — even with `origin/main`
+- [x] `implementation-plan.md` created
+- [x] `checklist.md` created
+- [-] Live-site baseline screenshots (375/768/1440) — **blocked**: environment network
+  policy denies `datansy.com`; allowlist it to enable before/after captures
+
+## Phase 1 — Design tokens (`assets/dty-base.css`)
+
+- [ ] Add `--text-5xl` / `--text-6xl`; fluid heading clamps
+- [ ] Display tracking `-0.022em`; kill positive tracking except eyebrow labels
+- [ ] Syne restricted to h1/h2/section headings + logo; rest → DM Sans
+- [ ] `.btn` sentence-case, DM Sans; delete shine-sweep `::after`
+- [ ] Add `.btn--secondary` (dark) + `.btn--ghost` (hairline)
+- [ ] Add `--space-28` / `--space-32`; `.dty-section` rhythm (24 desktop / 12 mobile)
+- [ ] Neutral hover shadows (de-tint orange); add `--shadow-dty-rest` hairline
+- [ ] Border-first `.dty-card`; converge with `.dty-surface`
+- [ ] Section labels lose glowing dot → muted
+- [ ] Cart prices orange → dark (`dty-header.css`)
+- [ ] Deprecate `.dty-gradient-text` (grep + replace usages)
+- [ ] Easing tokens `--ease-spring`, `--ease-out-expo`
+- [ ] Grep class parity vs JS DOM strings (`dty-header.js`, `dty-product.js`)
+
+## Phase 2 — Shared components
+
+- [ ] Product card border-first restyle (`dty-product-card.liquid`, `dty-catalog.css`)
+- [ ] Keep Vitals/Refresh classes verbatim (`card__heading`, `card__media`, `full-unstyled-link`)
+- [ ] Badge system: amber = sale only (dark text); informational → neutral
+- [ ] Header refinements (mega-menu tokens, search pill)
+- [ ] Footer rhythm + heading demotion
+- [ ] New `assets/dty-utils.js` (shared observer, image helper, reduced-motion flag)
+- [ ] Wire `dty-utils.js` into `theme.liquid`; delegate existing IIFEs
+
+## Phase 3 — Homepage
+
+- [ ] Hero: remove amber text-glow
+- [ ] Hero: pulsing circles + dot grid → one static subtle radial
+- [ ] Hero: floating cards stop bobbing (hover lift only)
+- [ ] Hero: CTA hierarchy (one orange + one ghost)
+- [ ] Hero: remove scroll-mouse indicator; cap height ~70vh
+- [ ] `dty-sourcing-hubs`: absorb regions via compact flag-row block
+- [ ] Restyle: marquee, category grid, presales, FAQ, coupon CTA (solid pill),
+      testimonials, product slider, featured collections, blog strip
+- [ ] `.dty-reveal` staggers on all sections
+- [ ] `templates/index.json` reorder (deferred to Phase 9 — sync risk):
+      hero → categories → slider_catalog → marquee → slider_offers → featured →
+      hubs → presales → testimonials → FAQ → coupon → blog; remove `slider_new` + `dty_regions`
+
+## Phase 4 — Product page
+
+- [ ] Delete placeholder `reviews` block (markup + schema + preset)
+- [ ] Delete fake viewer count (`show_urgency`, `viewer_base`)
+- [ ] Update `templates/product.json` in same commit
+- [ ] Real stock indicator (inventory-tracked, `low_stock_threshold` setting, per-variant)
+- [ ] Shipping cutoff (`cutoff_hour` setting, America/Santiago via `Intl.DateTimeFormat`)
+- [ ] Gallery crossfade (200ms opacity); thumb active ring; quiet glass arrows
+- [ ] Buy area: ATC only orange element; payment button neutral-dark; hairline stepper
+- [ ] Fix hardcoded `$50.000` strings → derive from `settings.free_shipping_threshold`
+- [ ] Trust/FAQ/tabs → hairline-divider lists; smooth `<details>` chevron
+- [ ] Frozen API untouched: `data-option-*`, product JSON script, `#vitals-product-reviews`
+
+## Phase 5 — Collection, search, cart
+
+- [ ] Collection: neutral filter chips, quiet sort pill, minimal pagination
+- [ ] Predictive search: new tokens + skeleton rows
+- [ ] Cart page: threshold `| default: 50000` (defect #2)
+- [ ] Cart page: discount form → `/discount/CODE?redirect=/cart` + honest label (defect #1)
+- [ ] Cart drawer: Liquid-computed initial shipping state (defect #11)
+- [ ] Cart drawer: hairline items, dark prices, fetch skeleton
+- [ ] Delete `sections/dty-promo-banner.liquid` + orphaned CSS (defect #6)
+
+## Phase 6 — Motion
+
+- [ ] Reveals: all homepage sections, collection grid stagger, PDP info column
+- [ ] Drawer spring easing (`0.45s var(--ease-spring)`)
+- [ ] Sticky header condense state; mobile hide-on-scroll-down
+- [ ] `.dty-skeleton` primitive (transform-based)
+- [ ] ATC micro-feedback (checkmark + scale)
+- [ ] Marquee/testimonials reduced-motion fix (defect #10)
+
+## Phase 7 — Performance
+
+- [ ] Merge `bodegas.css` into `dty-base.css` (8 → 7 sheets)
+- [ ] Trim Google Fonts weights post-audit
+- [ ] Material Symbols `icon_names=` subsetting
+- [ ] Compress logo/favicon PNGs (defect #7)
+- [ ] Image attribute audit (widths/sizes/loading/dimensions)
+- [ ] Re-verify PDP LCP preload vs final gallery sizes
+
+## Phase 8 — Accessibility
+
+- [ ] Scripted WCAG contrast check on all token pairings (defect #9)
+- [ ] Hero muted white 0.55 → 0.65+
+- [ ] Focus-visible: swatches, drawer closes, FAQ summaries, steppers
+- [ ] Spanish `aria-label`s on quantity buttons
+- [ ] `aria-live="polite"` for cart updates + predictive search
+- [ ] Drawer focus trap verify/add
+- [ ] Heading audit (hero = h1, sections h2)
+- [ ] PDP tabs: complete or simplify `role="tab"` pattern
+
+## Phase 9 — QA & merge prep
+
+- [ ] `validate-theme.mjs` clean
+- [ ] Grep sweeps: JS classes ↔ CSS; `| t` keys ↔ locale; no dead refs
+- [ ] Verify `cart.items_count` renders (defect #3 — key present)
+- [ ] Breakpoint consolidation toward 768/1024
+- [ ] `templates/index.json` reorder commit (last)
+- [ ] Rebase onto `origin/main`
+- [ ] `audit-links.mjs` (needs network) / after-screenshots (needs allowlist)
+- [ ] Final doc updates + push
+
+---
+
+## Admin handoff (not executed — requires Shopify Admin / user action)
+
+- [ ] Install **Vitals** app for real reviews (project Phase 11); placeholder stars removed in theme
+- [ ] Verify discount code **BIENVENIDO10** exists and is active (theme references it)
+- [ ] Pixel/GTM verification — ADVERTISING_SETUP.md notes 0 orders / 439 sessions; pixels may not fire
+- [ ] Provide **vector logo source** → swap PNG wordmark for SVG
+- [ ] Navigation menu review (theme code only styles what admin menus define)
+- [ ] Markets/currency admin setup (per Implementing_phases.md pending items)
+- [ ] After merge: theme-editor smoke test (sections render, settings intact)
+- [ ] Optional: re-add "Nuevos Ingresos" product slider from theme editor if wanted
+      (removed from homepage as duplicate of catalog slider)
+- [ ] Optional: allowlist `datansy.com` in the Claude environment network policy for
+      before/after screenshot verification
