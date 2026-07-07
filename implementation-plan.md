@@ -38,7 +38,7 @@ sentence-case CTAs, calm motion. The work is largely subtractive.
 | 5 | Collection, search, cart (defect fixes + restyle) | M | ✅ Done (search skeletons land with Phase 6 primitive) |
 | 6 | Motion system | M | ✅ Done |
 | 7 | Performance (fonts, icon subset, logos, CSS requests) | S-M | ✅ Done |
-| 8 | Accessibility | M | ⬜ |
+| 8 | Accessibility | M | ✅ Done |
 | 9 | QA, `index.json` reorder, rebase, push | S | ⬜ |
 
 Dependency chain: 0 → 1 → 2 → {3, 4, 5} → 6 → 7 → 8 → 9.
@@ -56,7 +56,7 @@ Motion/perf/a11y trail page work so they run against final markup.
 | 6 | Dead section `dty-promo-banner.liquid` | unreferenced | 5 | ✅ Fixed |
 | 7 | Heavy PNG logos/favicons (79/34/32/20 KB) | `assets/` | 7 | ✅ Fixed (166KB → 41KB) |
 | 8 | 8 render-blocking stylesheets | `layout/theme.liquid` | 7 | ✅ Improved (bodegas.css merged; per-template split retained; minification deliberately skipped — Brotli makes it single-digit KB) |
-| 9 | Amber `#F59E0B` fails text contrast on white | palette-wide | 1+8 | ⬜ |
+| 9 | Amber `#F59E0B` fails text contrast on white | palette-wide | 1+8 | ✅ Fixed (amber text banned on light; scripted check passes AA) |
 | 10 | Marquee/testimonials freeze mid-loop under reduced motion | `dty-home.css` | 6 | ✅ Fixed |
 | 11 | Cart drawer hardcodes `'$50.000'` | `dty-cart-drawer.liquid` | 5 | ✅ Fixed |
 

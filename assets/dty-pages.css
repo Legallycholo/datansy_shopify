@@ -9,7 +9,7 @@
 @media (min-width: 1024px) { .dty-cart-page__layout { grid-template-columns: 1fr 380px; align-items: start; } }
 .dty-cart-page__shipping { padding: var(--space-4); background: var(--dty-gray); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
 .dty-cart-page__shipping-text { font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2); text-align: center; }
-.dty-cart-page__shipping-text.is-achieved { color: #22c55e; }
+.dty-cart-page__shipping-text.is-achieved { color: #15803d; }
 .dty-cart-page__shipping-progress { height: 6px; background: var(--dty-border); border-radius: var(--radius-full); overflow: hidden; }
 .dty-cart-page__shipping-fill { height: 100%; background: linear-gradient(90deg, var(--dty-blue), var(--dty-indigo)); transition: width 0.4s ease; width: 0; }
 .dty-cart-page__item { display: flex; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: 1px solid var(--dty-border); }

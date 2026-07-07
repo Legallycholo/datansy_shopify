@@ -23,7 +23,7 @@
     assign drawer_pct = cart.total_price | times: 100 | divided_by: drawer_threshold | at_most: 100
   -%}
   <div class="dty-cart-drawer__shipping-bar" data-shipping-bar>
-    <p class="dty-cart-drawer__shipping-text{% if drawer_remaining <= 0 %} is-achieved{% endif %}" data-shipping-text>
+    <p aria-live="polite" class="dty-cart-drawer__shipping-text{% if drawer_remaining <= 0 %} is-achieved{% endif %}" data-shipping-text>
       {%- if drawer_remaining <= 0 -%}
         {{ 'cart.free_shipping_achieved' | t }}
       {%- else -%}
@@ -49,7 +49,7 @@
   <div class="dty-cart-drawer__footer" data-cart-footer style="display: none;">
     <div class="dty-cart-drawer__subtotal">
       <span>{{ 'cart.subtotal' | t }}</span>
-      <span class="dty-cart-drawer__subtotal-amount" data-cart-subtotal>{%- render 'dty-money', amount: cart.total_price -%}</span>
+      <span class="dty-cart-drawer__subtotal-amount" data-cart-subtotal aria-live="polite">{%- render 'dty-money', amount: cart.total_price -%}</span>
     </div>
     <div class="dty-cart-drawer__actions">
       <a href="{{ routes.cart_url }}" class="btn btn--outline" style="border-color: var(--dty-blue); color: var(--dty-blue);">

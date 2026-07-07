@@ -96,14 +96,14 @@
 
 ## Phase 8 — Accessibility
 
-- [ ] Scripted WCAG contrast check on all token pairings (defect #9)
-- [ ] Hero muted white 0.55 → 0.65+
-- [ ] Focus-visible: swatches, drawer closes, FAQ summaries, steppers
-- [ ] Spanish `aria-label`s on quantity buttons
-- [ ] `aria-live="polite"` for cart updates + predictive search
-- [ ] Drawer focus trap verify/add
-- [ ] Heading audit (hero = h1, sections h2)
-- [ ] PDP tabs: complete or simplify `role="tab"` pattern
+- [x] Scripted WCAG contrast check on all token pairings (defect #9)
+- [x] Hero muted white 0.55 → 0.65+
+- [x] Focus-visible: swatches, drawer closes, FAQ summaries, steppers
+- [x] Spanish `aria-label`s on quantity buttons
+- [x] `aria-live="polite"` for cart updates + predictive search
+- [x] Drawer focus trap verify/add
+- [x] Heading audit (hero = h1, sections h2)
+- [x] PDP tabs: complete or simplify `role="tab"` pattern
 
 ## Phase 9 — QA & merge prep
 

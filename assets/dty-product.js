@@ -361,14 +361,34 @@
       }, { passive: true });
     }
 
-    section.querySelectorAll('[data-tab-btn]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tab = btn.dataset.tabBtn;
-        section.querySelectorAll('[data-tab-btn]').forEach(function (b) { b.classList.remove('is-active'); });
-        section.querySelectorAll('[data-tab-panel]').forEach(function (p) { p.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var panel = section.querySelector('[data-tab-panel="' + tab + '"]');
-        if (panel) panel.classList.add('is-active');
+    var tabBtns = Array.from(section.querySelectorAll('[data-tab-btn]'));
+
+    function activateTab(btn, focus) {
+      var tab = btn.dataset.tabBtn;
+      tabBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.tabIndex = active ? 0 : -1;
+      });
+      section.querySelectorAll('[data-tab-panel]').forEach(function (p) {
+        p.classList.toggle('is-active', p.dataset.tabPanel === tab);
+      });
+      if (focus) btn.focus();
+    }
+
+    tabBtns.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { activateTab(btn, false); });
+      btn.addEventListener('keydown', function (e) {
+        var next;
+        if (e.key === 'ArrowRight') next = tabBtns[(i + 1) % tabBtns.length];
+        else if (e.key === 'ArrowLeft') next = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+        else if (e.key === 'Home') next = tabBtns[0];
+        else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
+        if (next) {
+          e.preventDefault();
+          activateTab(next, true);
+        }
       });
     });
 

@@ -127,7 +127,7 @@
 .dty-cart-drawer__close:hover{background:var(--dty-gray)}
 .dty-cart-drawer__shipping-bar{padding:var(--space-4) var(--space-5);background:var(--dty-gray);flex-shrink:0}
 .dty-cart-drawer__shipping-text{font-size:var(--text-sm);font-weight:500;margin-bottom:var(--space-2);text-align:center}
-.dty-cart-drawer__shipping-text.is-achieved{color:#22c55e}
+.dty-cart-drawer__shipping-text.is-achieved{color: #15803d}
 .dty-cart-drawer__shipping-progress{height:6px;background:var(--dty-border);border-radius:var(--radius-full);overflow:hidden}
 .dty-cart-drawer__shipping-fill{height:100%;background:var(--dty-blue);border-radius:var(--radius-full);transition:width .4s ease;width:0}
 .dty-cart-drawer__body{flex:1;overflow-y:auto;padding:var(--space-4) var(--space-5)}

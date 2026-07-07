@@ -12,6 +12,38 @@
     return window.dtyUtils.imageAtWidth(url, width);
   }
 
+  /* Keep Tab focus inside an open drawer; returns a release function. */
+  function trapFocus(container, initialFocus) {
+    var lastFocused = document.activeElement;
+    var selector = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    function handler(e) {
+      if (e.key !== 'Tab') return;
+      var focusables = Array.prototype.filter.call(
+        container.querySelectorAll(selector),
+        function (el) { return el.offsetParent !== null; }
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    container.addEventListener('keydown', handler);
+    if (initialFocus && initialFocus.focus) initialFocus.focus();
+
+    return function release() {
+      container.removeEventListener('keydown', handler);
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    };
+  }
+
   /* Graceful fallback for broken images theme-wide. The `error` event does not
      bubble, so we listen in the capture phase and swap the browser's broken-image
      chrome for a neutral placeholder treatment. */
@@ -65,11 +97,14 @@
     var panels = nav.querySelectorAll('[data-mobile-panel]');
     var panelStack = ['root'];
 
+    var releaseNavTrap = null;
+
     function openNav() {
       nav.classList.add('is-open');
       overlay.classList.add('is-active');
       document.body.classList.add('drawer-open');
       openBtn.setAttribute('aria-expanded', 'true');
+      releaseNavTrap = trapFocus(nav, closeBtn);
     }
 
     function closeNav() {
@@ -79,6 +114,7 @@
       openBtn.setAttribute('aria-expanded', 'false');
       panelStack = ['root'];
       showPanel('root');
+      if (releaseNavTrap) { releaseNavTrap(); releaseNavTrap = null; }
     }
 
     function showPanel(panelId) {
@@ -244,6 +280,7 @@
   /* ---- Cart drawer ---- */
   var cartDrawer = null;
   var cartOverlay = null;
+  var releaseCartTrap = null;
 
   function getCartDrawer() {
     return document.getElementById('DtyCartDrawer');
@@ -259,6 +296,7 @@
     cartDrawer.classList.add('is-open');
     if (cartOverlay) cartOverlay.classList.add('is-active');
     document.body.classList.add('drawer-open');
+    releaseCartTrap = trapFocus(cartDrawer, cartDrawer.querySelector('[data-cart-close]'));
 
     /* Skeleton rows until the first /cart.js render lands */
     var body = cartDrawer.querySelector('[data-cart-body]');
@@ -284,6 +322,7 @@
       cartOverlay.classList.remove('is-active');
     }
     document.body.classList.remove('drawer-open');
+    if (releaseCartTrap) { releaseCartTrap(); releaseCartTrap = null; }
   }
 
   function formatMoney(cents) {

@@ -47,9 +47,9 @@
               <div class="dty-cart-page__item-bottom">
                 <span class="dty-cart-page__item-price">{%- render 'dty-money', amount: item.final_line_price -%}</span>
                 <div class="dty-cart-page__qty">
-                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="-1" data-line-key="{{ item.key }}" aria-label="-">−</button>
+                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="-1" data-line-key="{{ item.key }}" aria-label="Disminuir cantidad">−</button>
                   <input class="dty-cart-page__qty-input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line-qty="{{ item.key }}" aria-label="{{ 'cart.quantity' | t }}">
-                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="1" data-line-key="{{ item.key }}" aria-label="+">+</button>
+                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="1" data-line-key="{{ item.key }}" aria-label="Aumentar cantidad">+</button>
                 </div>
                 <button type="button" class="dty-cart-page__remove" data-cart-remove data-line-key="{{ item.key }}">{{ 'cart.remove' | t }}</button>
               </div>

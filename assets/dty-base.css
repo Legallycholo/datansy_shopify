@@ -12,7 +12,7 @@
   --dty-sale: #B91C1C;
   --dty-white: #FFFFFF;
   --dty-text: #1C1917;
-  --dty-text-muted: #78716C;
+  --dty-text-muted: #716B65;
   --dty-border: #E7E5E4;
   --dty-stone: #292524;
   --dty-surface: #FAFAF9;
@@ -517,7 +517,7 @@ img.dty-img-broken {
 .dty-exit-popup__copy { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--dty-text-muted); border-radius: var(--radius-md); transition: background var(--transition), color var(--transition); }
 .dty-exit-popup__copy:hover { background: rgba(var(--dty-primary-rgb), 0.1); color: var(--dty-blue); }
 .dty-exit-popup__copy .material-symbols-outlined { font-size: 18px; }
-.dty-exit-popup__copied { font-size: var(--text-xs); color: #16a34a; font-weight: 600; margin: 0 0 var(--space-4); opacity: 0; transition: opacity 0.2s ease; height: 1.2em; }
+.dty-exit-popup__copied { font-size: var(--text-xs); color: #15803d; font-weight: 600; margin: 0 0 var(--space-4); opacity: 0; transition: opacity 0.2s ease; height: 1.2em; }
 .dty-exit-popup__copied.is-visible { opacity: 1; }
 .dty-exit-popup__cta { width: 100%; padding: var(--space-4); font-size: var(--text-base); }
 
