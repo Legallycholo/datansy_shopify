@@ -16,7 +16,7 @@
     <form action="{{ routes.cart_url }}" method="post" class="dty-cart-page__layout" data-cart-page-form data-cart-total="{{ cart.total_price }}">
       <div class="dty-cart-page__items">
         <div class="dty-cart-page__shipping" data-cart-page-shipping>
-          {%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+          {%- assign threshold = settings.free_shipping_threshold | default: 50000 | times: 100 -%}
           {%- assign remaining = threshold | minus: cart.total_price -%}
           <p class="dty-cart-page__shipping-text{% if remaining <= 0 %} is-achieved{% endif %}" data-shipping-text>
             {%- if remaining <= 0 -%}
@@ -47,9 +47,9 @@
               <div class="dty-cart-page__item-bottom">
                 <span class="dty-cart-page__item-price">{%- render 'dty-money', amount: item.final_line_price -%}</span>
                 <div class="dty-cart-page__qty">
-                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="-1" data-line-key="{{ item.key }}" aria-label="-">−</button>
+                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="-1" data-line-key="{{ item.key }}" aria-label="Disminuir cantidad">−</button>
                   <input class="dty-cart-page__qty-input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line-qty="{{ item.key }}" aria-label="{{ 'cart.quantity' | t }}">
-                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="1" data-line-key="{{ item.key }}" aria-label="+">+</button>
+                  <button type="button" class="dty-cart-page__qty-btn" data-cart-qty-change="1" data-line-key="{{ item.key }}" aria-label="Aumentar cantidad">+</button>
                 </div>
                 <button type="button" class="dty-cart-page__remove" data-cart-remove data-line-key="{{ item.key }}">{{ 'cart.remove' | t }}</button>
               </div>
@@ -69,9 +69,10 @@
         <div class="dty-cart-page__discount">
           <label class="dty-cart-page__discount-label" for="CartDiscount">{{ 'cart.discount_code' | t }}</label>
           <div class="dty-cart-page__discount-row">
-            <input id="CartDiscount" class="dty-cart-page__discount-input" type="text" name="discount" placeholder="{{ 'cart.discount_placeholder' | t }}">
-            <button type="submit" class="dty-cart-page__discount-btn">{{ 'cart.discount_apply' | t }}</button>
+            <input id="CartDiscount" class="dty-cart-page__discount-input" type="text" placeholder="{{ 'cart.discount_placeholder' | t }}" data-discount-input autocomplete="off" autocapitalize="characters">
+            <button type="button" class="dty-cart-page__discount-btn" data-discount-apply>{{ 'cart.discount_apply' | t }}</button>
           </div>
+          <p class="dty-cart-page__discount-note">{{ 'cart.discount_note' | t }}</p>
         </div>
 
         <div class="dty-cart-page__actions">

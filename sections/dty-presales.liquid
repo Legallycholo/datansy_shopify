@@ -1,6 +1,6 @@
 <section class="dty-section dty-presales">
   <div class="page-width">
-    <div class="dty-section__header">
+    <div class="dty-section__header dty-reveal">
       {%- if section.settings.label != blank -%}
         <span class="dty-section__label">{{ section.settings.label }}</span>
       {%- endif -%}
@@ -10,9 +10,11 @@
     </div>
 
     <div class="dty-presales__benefits">
+      {%- assign benefit_i = 0 -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'benefit' -%}
-          <div class="dty-presales__benefit dty-card" {{ block.shopify_attributes }}>
+          {%- assign benefit_i = benefit_i | plus: 1 -%}
+          <div class="dty-presales__benefit dty-card dty-reveal dty-reveal--delay-{{ benefit_i | modulo: 6 }}" {{ block.shopify_attributes }}>
             <span class="material-symbols-outlined dty-presales__benefit-icon" aria-hidden="true">{{ block.settings.icon | default: 'verified' }}</span>
             <h3 class="dty-presales__benefit-title">{{ block.settings.title }}</h3>
             {%- if block.settings.text != blank -%}
@@ -24,9 +26,11 @@
     </div>
 
     <div class="dty-presales__products">
+      {%- assign teaser_i = 0 -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'product_teaser' and block.settings.url != blank -%}
-          <a href="{{ block.settings.url }}" class="dty-presales__product dty-card" {{ block.shopify_attributes }}>
+          {%- assign teaser_i = teaser_i | plus: 1 -%}
+          <a href="{{ block.settings.url }}" class="dty-presales__product dty-card dty-reveal dty-reveal--delay-{{ teaser_i | modulo: 6 }}" {{ block.shopify_attributes }}>
             <div class="dty-presales__product-image">
               {%- if block.settings.image != blank -%}
                 {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.title }}

@@ -210,72 +210,6 @@
         "heading": "Solo las Mejores Marcas"
       }
     },
-    "dty_regions": {
-      "type": "dty-regions",
-      "blocks": {
-        "c1": {
-          "type": "country",
-          "settings": {
-            "country": "Chile",
-            "country_iso_code": "CL",
-            "emoji": "🇨🇱"
-          }
-        },
-        "c2": {
-          "type": "country",
-          "settings": {
-            "country": "Argentina",
-            "country_iso_code": "AR",
-            "emoji": "🇦🇷"
-          }
-        },
-        "c3": {
-          "type": "country",
-          "settings": {
-            "country": "Perú",
-            "country_iso_code": "PE",
-            "emoji": "🇵🇪"
-          }
-        },
-        "c4": {
-          "type": "country",
-          "settings": {
-            "country": "Colombia",
-            "country_iso_code": "CO",
-            "emoji": "🇨🇴"
-          }
-        },
-        "c5": {
-          "type": "country",
-          "settings": {
-            "country": "México",
-            "country_iso_code": "MX",
-            "emoji": "🇲🇽"
-          }
-        },
-        "c6": {
-          "type": "country",
-          "settings": {
-            "country": "Estados Unidos",
-            "country_iso_code": "US",
-            "emoji": "🇺🇸"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "c6"
-      ],
-      "settings": {
-        "label": "Cobertura Regional",
-        "heading": "6 Países, Un Solo Estándar",
-        "enable_market_switch": true
-      }
-    },
     "dty_hubs": {
       "type": "dty-sourcing-hubs",
       "blocks": {
@@ -318,6 +252,54 @@
             "title": "China (Shenzhen)",
             "subtitle": "Manufactura directa"
           }
+        },
+        "country_c1": {
+          "type": "country",
+          "settings": {
+            "country": "Chile",
+            "country_iso_code": "CL",
+            "emoji": "🇨🇱"
+          }
+        },
+        "country_c2": {
+          "type": "country",
+          "settings": {
+            "country": "Argentina",
+            "country_iso_code": "AR",
+            "emoji": "🇦🇷"
+          }
+        },
+        "country_c3": {
+          "type": "country",
+          "settings": {
+            "country": "Perú",
+            "country_iso_code": "PE",
+            "emoji": "🇵🇪"
+          }
+        },
+        "country_c4": {
+          "type": "country",
+          "settings": {
+            "country": "Colombia",
+            "country_iso_code": "CO",
+            "emoji": "🇨🇴"
+          }
+        },
+        "country_c5": {
+          "type": "country",
+          "settings": {
+            "country": "México",
+            "country_iso_code": "MX",
+            "emoji": "🇲🇽"
+          }
+        },
+        "country_c6": {
+          "type": "country",
+          "settings": {
+            "country": "Estados Unidos",
+            "country_iso_code": "US",
+            "emoji": "🇺🇸"
+          }
         }
       },
       "block_order": [
@@ -325,12 +307,20 @@
         "h2",
         "h3",
         "h4",
-        "h5"
+        "h5",
+        "country_c1",
+        "country_c2",
+        "country_c3",
+        "country_c4",
+        "country_c5",
+        "country_c6"
       ],
       "settings": {
         "label": "Sourcing Internacional",
         "heading": "Compramos Donde Manda el Precio, Entregamos en Chile",
-        "stat_badge": "5 Hubs Globales de Abastecimiento"
+        "stat_badge": "5 Hubs Globales de Abastecimiento",
+        "countries_label": "Entregamos en",
+        "enable_market_switch": true
       }
     },
     "dty_categories": {
@@ -558,16 +548,6 @@
         "view_more_url": "/collections/coleccion-principal"
       }
     },
-    "slider_new": {
-      "type": "dty-product-slider",
-      "settings": {
-        "label": "Novedades",
-        "heading": "Nuevos Lanzamientos",
-        "collection": "frontpage",
-        "products_to_show": 8,
-        "view_more_url": "/collections/frontpage"
-      }
-    },
     "slider_offers": {
       "type": "dty-product-slider",
       "settings": {
@@ -633,18 +613,16 @@
   },
   "order": [
     "dty_hero",
-    "dty_marquee",
-    "dty_regions",
-    "dty_hubs",
     "dty_categories",
-    "dty_presales",
-    "dty_faq",
-    "dty_coupon",
-    "dty_testimonials",
     "slider_catalog",
-    "slider_new",
+    "dty_marquee",
     "slider_offers",
     "dty_limited",
+    "dty_hubs",
+    "dty_presales",
+    "dty_testimonials",
+    "dty_faq",
+    "dty_coupon",
     "dty_blog"
   ]
 }

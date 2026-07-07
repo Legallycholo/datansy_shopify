@@ -6,24 +6,42 @@
 
   var settings = window.dtySettings || {};
 
-  /**
-   * Resize a Shopify CDN image via the modern `?width=` query parameter.
-   * Strips any legacy `_120x` filename suffix so cart thumbnails never 404.
-   */
+  /* Shopify CDN image resize — shared implementation in dty-utils.js
+     (loaded before this file; see theme.liquid script order). */
   function cartImageAtWidth(url, width) {
-    if (!url) return '';
-    try {
-      var u = new URL(url, window.location.origin);
-      u.pathname = u.pathname.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)$/i, '$3');
-      u.searchParams.set('width', width);
-      return u.toString();
-    } catch (e) {
-      var clean = url.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)(\?|$)/i, '$3$4');
-      if (/[?&]width=\d+/.test(clean)) {
-        return clean.replace(/([?&])width=\d+/, '$1width=' + width);
+    return window.dtyUtils.imageAtWidth(url, width);
+  }
+
+  /* Keep Tab focus inside an open drawer; returns a release function. */
+  function trapFocus(container, initialFocus) {
+    var lastFocused = document.activeElement;
+    var selector = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+    function handler(e) {
+      if (e.key !== 'Tab') return;
+      var focusables = Array.prototype.filter.call(
+        container.querySelectorAll(selector),
+        function (el) { return el.offsetParent !== null; }
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
-      return clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'width=' + width;
     }
+
+    container.addEventListener('keydown', handler);
+    if (initialFocus && initialFocus.focus) initialFocus.focus();
+
+    return function release() {
+      container.removeEventListener('keydown', handler);
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    };
   }
 
   /* Graceful fallback for broken images theme-wide. The `error` event does not
@@ -79,11 +97,14 @@
     var panels = nav.querySelectorAll('[data-mobile-panel]');
     var panelStack = ['root'];
 
+    var releaseNavTrap = null;
+
     function openNav() {
       nav.classList.add('is-open');
       overlay.classList.add('is-active');
       document.body.classList.add('drawer-open');
       openBtn.setAttribute('aria-expanded', 'true');
+      releaseNavTrap = trapFocus(nav, closeBtn);
     }
 
     function closeNav() {
@@ -93,6 +114,7 @@
       openBtn.setAttribute('aria-expanded', 'false');
       panelStack = ['root'];
       showPanel('root');
+      if (releaseNavTrap) { releaseNavTrap(); releaseNavTrap = null; }
     }
 
     function showPanel(panelId) {
@@ -222,6 +244,16 @@
         }
 
         debounceTimer = setTimeout(function () {
+          /* Skeleton rows while the first query is in flight (later queries
+             keep the previous results on screen until fresh ones arrive) */
+          if (!results.innerHTML.trim()) {
+            var skeletonRow = '<div class="dty-predictive-search__skeleton">' +
+              '<span class="dty-skeleton dty-skeleton--thumb"></span>' +
+              '<span class="dty-skeleton dty-skeleton--line"></span>' +
+              '</div>';
+            results.innerHTML = skeletonRow + skeletonRow + skeletonRow;
+            results.classList.add('is-visible');
+          }
           fetch(settings.routes.predictiveSearchUrl + '?q=' + encodeURIComponent(query) + '&resources[type]=product&resources[limit]=6&section_id=predictive-search')
             .then(function (r) { return r.text(); })
             .then(function (html) {
@@ -248,6 +280,7 @@
   /* ---- Cart drawer ---- */
   var cartDrawer = null;
   var cartOverlay = null;
+  var releaseCartTrap = null;
 
   function getCartDrawer() {
     return document.getElementById('DtyCartDrawer');
@@ -263,6 +296,18 @@
     cartDrawer.classList.add('is-open');
     if (cartOverlay) cartOverlay.classList.add('is-active');
     document.body.classList.add('drawer-open');
+    releaseCartTrap = trapFocus(cartDrawer, cartDrawer.querySelector('[data-cart-close]'));
+
+    /* Skeleton rows until the first /cart.js render lands */
+    var body = cartDrawer.querySelector('[data-cart-body]');
+    if (body && !body.querySelector('.dty-cart-drawer__item') && !body.dataset.rendered) {
+      var skeletonRow = '<div class="dty-cart-drawer__skeleton-row">' +
+        '<span class="dty-skeleton dty-cart-drawer__skeleton-img"></span>' +
+        '<span class="dty-skeleton dty-cart-drawer__skeleton-line"></span>' +
+        '</div>';
+      body.innerHTML = skeletonRow + skeletonRow;
+    }
+
     refreshCart();
   }
 
@@ -277,6 +322,7 @@
       cartOverlay.classList.remove('is-active');
     }
     document.body.classList.remove('drawer-open');
+    if (releaseCartTrap) { releaseCartTrap(); releaseCartTrap = null; }
   }
 
   function formatMoney(cents) {
@@ -317,6 +363,8 @@
     var body = document.querySelector('[data-cart-body]');
     var footer = document.querySelector('[data-cart-footer]');
     if (!body) return;
+
+    body.dataset.rendered = '1';
 
     updateCartCount(cart.item_count);
     updateShippingBar(cart.total_price);
@@ -488,17 +536,32 @@
     });
   }
 
-  /* ---- Scroll-based header enhancement ---- */
+  /* ---- Scroll-based header enhancement ----
+     .is-scrolled drives the desktop condense state (smaller logo/padding);
+     .is-hidden hides the bar on downward scroll on mobile (CSS gates it to
+     <1024px) and reveals it again on any upward scroll. */
   function initHeaderScroll() {
     var header = document.querySelector('.dty-header');
     if (!header) return;
 
+    var lastY = window.scrollY;
+    var reduced = window.dtyUtils.prefersReducedMotion();
+
     window.addEventListener('scroll', function () {
-      if (window.scrollY > 8) {
-        header.classList.add('is-scrolled');
+      var y = window.scrollY;
+
+      header.classList.toggle('is-scrolled', y > 8);
+
+      if (!reduced && !document.body.classList.contains('drawer-open')) {
+        if (y > lastY && y > 160) {
+          header.classList.add('is-hidden');
+        } else if (y < lastY) {
+          header.classList.remove('is-hidden');
+        }
       } else {
-        header.classList.remove('is-scrolled');
+        header.classList.remove('is-hidden');
       }
+      lastY = y;
     }, { passive: true });
   }
 

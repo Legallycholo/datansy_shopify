@@ -113,6 +113,29 @@
           .catch(function () { window.location.reload(); });
       });
     });
+
+    /* Discount codes can't be applied by posting to /cart — Shopify only
+       honors them at checkout. The /discount/CODE URL sets the checkout
+       discount cookie, so we route through it and land back on the cart. */
+    var discountBtn = form.querySelector('[data-discount-apply]');
+    var discountInput = form.querySelector('[data-discount-input]');
+    if (discountBtn && discountInput) {
+      var applyDiscount = function () {
+        var code = discountInput.value.trim();
+        if (!code) {
+          discountInput.focus();
+          return;
+        }
+        window.location.href = '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(settings.routes.cartUrl || '/cart');
+      };
+      discountBtn.addEventListener('click', applyDiscount);
+      discountInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyDiscount();
+        }
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', initCartPage);

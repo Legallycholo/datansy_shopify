@@ -83,14 +83,14 @@
         {%- if show_quick_add and can_purchase -%}
           <form method="post" action="{{ routes.cart_add_url }}" class="dty-product-card__form" data-product-card-form>
             <input type="hidden" name="id" value="{{ card_variant.id }}">
-            <button type="submit" class="btn btn--primary dty-product-card__atc" name="add">
+            <button type="submit" class="btn btn--ghost dty-product-card__atc" name="add">
               {{ 'products.add_to_cart' | t }}
             </button>
           </form>
         {%- elsif show_quick_add -%}
           <span class="btn dty-product-card__sold-out">{{ 'products.sold_out' | t }}</span>
         {%- else -%}
-          <a href="{{ product.url }}" class="btn btn--primary dty-product-card__view">{{ 'products.view_product' | t }}</a>
+          <a href="{{ product.url }}" class="btn btn--ghost dty-product-card__view">{{ 'products.view_product' | t }}</a>
         {%- endif -%}
       </div>
     </div>

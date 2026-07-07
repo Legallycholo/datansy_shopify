@@ -12,7 +12,7 @@
   --dty-sale: #B91C1C;
   --dty-white: #FFFFFF;
   --dty-text: #1C1917;
-  --dty-text-muted: #78716C;
+  --dty-text-muted: #716B65;
   --dty-border: #E7E5E4;
   --dty-stone: #292524;
   --dty-surface: #FAFAF9;
@@ -42,6 +42,11 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  /* Display tracking — tightened at large sizes, à la modern product marketing sites */
+  --tracking-display: -0.022em;
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -56,6 +61,8 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
 
   /* Border radius */
   --radius-sm: 0.375rem;
@@ -66,10 +73,11 @@
   --radius-3xl: 2rem;
   --radius-full: 9999px;
 
-  /* Shadows */
+  /* Shadows — neutral by default; color belongs to content, not elevation */
   --shadow-dty: 0 4px 24px rgba(var(--dty-dark-rgb), 0.10);
+  --shadow-dty-rest: 0 1px 2px rgba(var(--dty-dark-rgb), 0.05);
   --shadow-dty-card: 0 2px 16px rgba(var(--dty-dark-rgb), 0.07);
-  --shadow-dty-hover: 0 12px 40px rgba(var(--dty-primary-rgb), 0.20);
+  --shadow-dty-hover: 0 12px 32px rgba(var(--dty-dark-rgb), 0.10);
   --shadow-dty-glow: 0 0 0 3px rgba(var(--dty-primary-rgb), 0.15), 0 8px 32px rgba(var(--dty-primary-rgb), 0.28);
 
   /* Layout */
@@ -79,6 +87,8 @@
   --transition-fast: 0.12s ease;
   --transition: 0.2s ease;
   --transition-slow: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 1024px) {
@@ -146,10 +156,21 @@ ol {
   list-style: none;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Display face is reserved for the two top heading levels; everything else
+   uses the body face so the display voice stays special. */
+h1, h2 {
   font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+  margin: 0 0 var(--space-4);
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-body);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   margin: 0 0 var(--space-4);
 }
 
@@ -241,47 +262,53 @@ font {
   }
 }
 
+/* Buttons — sentence case, quiet at rest, tactile on press.
+   Orange is reserved for the primary action; everything else stays neutral. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
+  letter-spacing: 0;
   border-radius: var(--radius-full);
-  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn--primary {
   background: var(--dty-blue);
   color: var(--dty-white);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.btn--primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
-  transform: translateX(-100%);
-  transition: transform 0.55s ease;
-  pointer-events: none;
-}
-
-.btn--primary:hover::after {
-  transform: translateX(100%);
 }
 
 .btn--primary:hover {
   background: var(--dty-blue-hover);
-  box-shadow: var(--shadow-dty-hover);
-  transform: translateY(-1px);
+}
+
+.btn--secondary {
+  background: var(--dty-dark);
+  color: var(--dty-white);
+}
+
+.btn--secondary:hover {
+  background: var(--dty-stone);
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--dty-border);
+  color: var(--dty-text);
+}
+
+.btn--ghost:hover {
+  background: var(--dty-gray);
+  border-color: var(--dty-text-muted);
 }
 
 .btn--accent {
@@ -290,13 +317,12 @@ font {
 }
 
 .btn--accent:hover {
-  box-shadow: var(--shadow-dty-hover);
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--dty-yellow) 88%, #000);
 }
 
 .btn--outline {
   background: transparent;
-  border: 2px solid var(--dty-white);
+  border: 1px solid var(--dty-white);
   color: var(--dty-white);
 }
 
@@ -336,11 +362,14 @@ img.dty-img-broken {
   object-fit: contain;
 }
 
+/* Border-first card: hairline border + whisper of shadow at rest,
+   soft neutral elevation on hover. */
 .dty-card {
   background: var(--dty-white);
+  border: 1px solid var(--dty-border);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-dty-card);
-  transition: box-shadow var(--transition), transform var(--transition);
+  box-shadow: var(--shadow-dty-rest);
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
 }
 
 .dty-card:hover {
@@ -422,7 +451,7 @@ img.dty-img-broken {
   z-index: 150;
   width: 44px;
   height: 44px;
-  background: var(--dty-blue);
+  background: var(--dty-dark);
   color: var(--dty-white);
   border-radius: var(--radius-full);
   display: flex;
@@ -432,7 +461,7 @@ img.dty-img-broken {
   visibility: hidden;
   transform: translateY(12px);
   transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background 0.2s ease;
-  box-shadow: 0 4px 16px rgba(var(--dty-primary-rgb), 0.40);
+  box-shadow: var(--shadow-dty-hover);
   cursor: pointer;
   border: none;
 }
@@ -444,8 +473,7 @@ img.dty-img-broken {
 }
 
 .dty-back-to-top:hover {
-  background: var(--dty-indigo);
-  box-shadow: 0 6px 24px rgba(var(--dty-primary-rgb), 0.45);
+  background: var(--dty-stone);
   transform: translateY(-2px);
 }
 
@@ -458,14 +486,6 @@ img.dty-img-broken {
   box-shadow: 0 2px 20px rgba(var(--dty-dark-rgb), 0.22);
 }
 
-/* ---- Gradient text utility ---- */
-.dty-gradient-text {
-  background: linear-gradient(135deg, var(--dty-blue) 0%, var(--dty-yellow) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* ---- Glassmorphism utility ---- */
 .dty-glass {
   background: rgba(255, 255, 255, 0.07);
@@ -474,12 +494,12 @@ img.dty-img-broken {
   border: 1px solid rgba(255, 255, 255, 0.13);
 }
 
-/* ---- Surface card (light variant of dty-card) ---- */
+/* ---- Surface card (static variant of dty-card — no hover elevation) ---- */
 .dty-surface {
   background: var(--dty-white);
   border: 1px solid var(--dty-border);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-dty-card);
+  box-shadow: var(--shadow-dty-rest);
 }
 
 /* ---- Exit-intent popup ---- */
@@ -493,13 +513,40 @@ img.dty-img-broken {
 .dty-exit-popup__gift { font-size: 48px; color: var(--dty-blue); margin-bottom: var(--space-3); }
 .dty-exit-popup__title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; margin: 0 0 var(--space-2); }
 .dty-exit-popup__text { font-size: var(--text-sm); color: var(--dty-text-muted); margin: 0 0 var(--space-4); line-height: 1.5; }
-.dty-exit-popup__code { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); background: var(--dty-gray); border: 2px dashed var(--dty-blue); border-radius: var(--radius-lg); font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; letter-spacing: 0.05em; color: var(--dty-blue); margin-bottom: var(--space-2); }
+.dty-exit-popup__code { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); background: var(--dty-gray); border: 1px solid var(--dty-border); border-radius: var(--radius-full); font-family: var(--font-body); font-size: var(--text-lg); font-weight: 700; letter-spacing: 0.05em; color: var(--dty-text); margin-bottom: var(--space-2); }
 .dty-exit-popup__copy { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--dty-text-muted); border-radius: var(--radius-md); transition: background var(--transition), color var(--transition); }
 .dty-exit-popup__copy:hover { background: rgba(var(--dty-primary-rgb), 0.1); color: var(--dty-blue); }
 .dty-exit-popup__copy .material-symbols-outlined { font-size: 18px; }
-.dty-exit-popup__copied { font-size: var(--text-xs); color: #16a34a; font-weight: 600; margin: 0 0 var(--space-4); opacity: 0; transition: opacity 0.2s ease; height: 1.2em; }
+.dty-exit-popup__copied { font-size: var(--text-xs); color: #15803d; font-weight: 600; margin: 0 0 var(--space-4); opacity: 0; transition: opacity 0.2s ease; height: 1.2em; }
 .dty-exit-popup__copied.is-visible { opacity: 1; }
 .dty-exit-popup__cta { width: 100%; padding: var(--space-4); font-size: var(--text-base); }
+
+/* ---- Skeleton loading primitive (transform-based highlight, 60fps-safe) ---- */
+.dty-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--dty-gray);
+  border-radius: var(--radius-md);
+}
+
+.dty-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: dty-skeleton-sweep 1.4s ease infinite;
+}
+
+@keyframes dty-skeleton-sweep {
+  100% { transform: translateX(100%); }
+}
+
+/* Without JS the reveal observer never runs — content must stay visible. */
+html.no-js .dty-reveal {
+  opacity: 1;
+  transform: none;
+}
 
 /* ---- Prefers-reduced-motion ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -521,4 +568,76 @@ img.dty-img-broken {
   .dty-back-to-top {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   Bodegas (warehouse availability widget) — merged from bodegas.css to cut
+   one render-blocking request; see Phase 7 of implementation-plan.md
+   ========================================================================== */
+/* ==========================================================================
+   Datansy Warehouse / inventory UI (ported placeholder — full in Phase 7)
+   ========================================================================== */
+
+.dty-warehouse {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--dty-gray);
+  border-radius: var(--radius-lg);
+}
+
+.dty-warehouse__title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+  color: var(--dty-text);
+}
+
+.dty-warehouse__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dty-warehouse__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--dty-white);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+}
+
+.dty-warehouse__item--express {
+  border-left: 3px solid #22c55e;
+}
+
+.dty-warehouse__item--standard {
+  border-left: 3px solid var(--dty-blue);
+}
+
+.dty-warehouse__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 500;
+}
+
+.dty-warehouse__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.dty-warehouse__status-dot--blue {
+  background: var(--dty-blue);
+}
+
+.dty-warehouse__qty {
+  color: var(--dty-text-muted);
+  font-size: var(--text-xs);
 }

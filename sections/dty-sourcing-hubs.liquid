@@ -15,7 +15,8 @@
     </div>
 
     <div class="dty-hubs__grid">
-      {%- for block in section.blocks -%}
+      {%- assign hub_blocks = section.blocks | where: 'type', 'hub' -%}
+      {%- for block in hub_blocks -%}
         {%- assign reveal_delay = forloop.index | modulo: 6 -%}
         <div class="dty-hubs__card dty-card dty-reveal dty-reveal--delay-{{ reveal_delay }}" {{ block.shopify_attributes }}>
           <div class="dty-hubs__icon">
@@ -28,6 +29,41 @@
         </div>
       {%- endfor -%}
     </div>
+
+    {%- assign country_blocks = section.blocks | where: 'type', 'country' -%}
+    {%- if country_blocks.size > 0 -%}
+      <div class="dty-hubs__countries dty-reveal">
+        {%- if section.settings.countries_label != blank -%}
+          <span class="dty-hubs__countries-label">{{ section.settings.countries_label }}</span>
+        {%- endif -%}
+        <div class="dty-hubs__countries-row">
+          {%- for block in country_blocks -%}
+            {%- liquid
+              assign use_market_switch = false
+              if section.settings.enable_market_switch and block.settings.country_iso_code != blank and block.settings.url == blank
+                assign use_market_switch = true
+              endif
+            -%}
+            {%- if block.settings.url != blank -%}
+              <a href="{{ block.settings.url }}" class="dty-hubs__country" {{ block.shopify_attributes }}>
+            {%- elsif use_market_switch -%}
+              <button type="button" class="dty-hubs__country" data-market-switch="{{ block.settings.country_iso_code }}" aria-label="{{ 'localization.switch_to' | t: country: block.settings.country }}" {{ block.shopify_attributes }}>
+            {%- else -%}
+              <span class="dty-hubs__country dty-hubs__country--static" {{ block.shopify_attributes }}>
+            {%- endif -%}
+              <span class="dty-hubs__country-flag" aria-hidden="true">{{ block.settings.emoji | default: '🏳️' }}</span>
+              <span class="dty-hubs__country-name">{{ block.settings.country }}</span>
+            {%- if block.settings.url != blank -%}
+              </a>
+            {%- elsif use_market_switch -%}
+              </button>
+            {%- else -%}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -39,7 +75,15 @@
   "settings": [
     { "type": "text", "id": "label", "label": "Etiqueta", "default": "Sourcing Internacional" },
     { "type": "text", "id": "heading", "label": "Título", "default": "Compramos Donde Manda el Precio, Entregamos en Chile" },
-    { "type": "text", "id": "stat_badge", "label": "Badge estadística", "default": "5 Hubs Globales de Abastecimiento" }
+    { "type": "text", "id": "stat_badge", "label": "Badge estadística", "default": "5 Hubs Globales de Abastecimiento" },
+    { "type": "text", "id": "countries_label", "label": "Etiqueta fila de países", "default": "Entregamos en" },
+    {
+      "type": "checkbox",
+      "id": "enable_market_switch",
+      "label": "Países cambian mercado (ISO)",
+      "default": true,
+      "info": "Si un país no tiene URL, el clic envía el formulario /localization con su código ISO."
+    }
   ],
   "blocks": [
     {
@@ -49,6 +93,16 @@
         { "type": "text", "id": "icon", "label": "Icono Material", "default": "location_on" },
         { "type": "text", "id": "title", "label": "Título", "default": "Hub" },
         { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "Centro de abastecimiento" }
+      ]
+    },
+    {
+      "type": "country",
+      "name": "País (fila de entrega)",
+      "settings": [
+        { "type": "text", "id": "country", "label": "Nombre", "default": "Chile" },
+        { "type": "text", "id": "country_iso_code", "label": "Código ISO", "default": "CL", "info": "CL, AR, PE, CO, MX, US" },
+        { "type": "text", "id": "emoji", "label": "Emoji bandera", "default": "🇨🇱" },
+        { "type": "url", "id": "url", "label": "Enlace mercado (opcional)" }
       ]
     }
   ],
@@ -60,7 +114,13 @@
         { "type": "hub", "settings": { "title": "Singapur", "subtitle": "Sudeste Asiático", "icon": "hub" } },
         { "type": "hub", "settings": { "title": "Hong Kong", "subtitle": "Puerta de entrada a China", "icon": "sailing" } },
         { "type": "hub", "settings": { "title": "Estados Unidos", "subtitle": "Miami & Los Angeles", "icon": "public" } },
-        { "type": "hub", "settings": { "title": "China (Shenzhen)", "subtitle": "Manufactura directa", "icon": "factory" } }
+        { "type": "hub", "settings": { "title": "China (Shenzhen)", "subtitle": "Manufactura directa", "icon": "factory" } },
+        { "type": "country", "settings": { "country": "Chile", "country_iso_code": "CL", "emoji": "🇨🇱" } },
+        { "type": "country", "settings": { "country": "Argentina", "country_iso_code": "AR", "emoji": "🇦🇷" } },
+        { "type": "country", "settings": { "country": "Perú", "country_iso_code": "PE", "emoji": "🇵🇪" } },
+        { "type": "country", "settings": { "country": "Colombia", "country_iso_code": "CO", "emoji": "🇨🇴" } },
+        { "type": "country", "settings": { "country": "México", "country_iso_code": "MX", "emoji": "🇲🇽" } },
+        { "type": "country", "settings": { "country": "Estados Unidos", "country_iso_code": "US", "emoji": "🇺🇸" } }
       ]
     }
   ]

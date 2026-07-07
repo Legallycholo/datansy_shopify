@@ -14,13 +14,6 @@
             "subtitle": ""
           }
         },
-        "reviews": {
-          "type": "reviews",
-          "settings": {
-            "show_placeholder_reviews": true,
-            "review_count": "127 reseñas"
-          }
-        },
         "price": {
           "type": "price",
           "settings": {
@@ -36,8 +29,9 @@
           "settings": {
             "atc_text": "Agregar al Carrito",
             "atc_subtext": "Envío Gratis",
-            "show_urgency": true,
-            "viewer_base": 24
+            "low_stock_threshold": 5,
+            "show_cutoff": true,
+            "cutoff_hour": 14
           }
         },
         "trust_badges": {
@@ -80,7 +74,6 @@
       "block_order": [
         "vendor",
         "title",
-        "reviews",
         "price",
         "variant_picker",
         "buy_buttons",
