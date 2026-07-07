@@ -60,6 +60,7 @@
     "discount_code": "Código de descuento",
     "discount_placeholder": "Ej: BIENVENIDO10",
     "discount_apply": "Aplicar",
+    "discount_note": "El código se aplicará al finalizar la compra",
     "free_shipping_remaining": "Gasta {{ amount }} más y obtén envío gratis",
     "free_shipping_achieved": "¡Felicitaciones! Tienes envío gratis",
     "items_count": {

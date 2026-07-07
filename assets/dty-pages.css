@@ -32,6 +32,7 @@
 .dty-cart-page__discount-row { display: flex; gap: var(--space-2); }
 .dty-cart-page__discount-input { flex: 1; padding: var(--space-3); border: 1px solid var(--dty-border); border-radius: var(--radius-md); font-size: var(--text-sm); }
 .dty-cart-page__discount-btn { padding: var(--space-3) var(--space-4); background: var(--dty-dark); color: var(--dty-white); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.dty-cart-page__discount-note { font-size: var(--text-xs); color: var(--dty-text-muted); margin: var(--space-2) 0 0; }
 .dty-cart-page__actions { display: flex; flex-direction: column; gap: var(--space-3); }
 .dty-cart-page__actions .btn { width: 100%; }
 .dty-cart-page__continue { text-align: center; margin-top: var(--space-4); font-size: var(--text-sm); }

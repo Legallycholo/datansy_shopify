@@ -68,13 +68,13 @@
 
 ## Phase 5 — Collection, search, cart
 
-- [ ] Collection: neutral filter chips, quiet sort pill, minimal pagination
-- [ ] Predictive search: new tokens + skeleton rows
-- [ ] Cart page: threshold `| default: 50000` (defect #2)
-- [ ] Cart page: discount form → `/discount/CODE?redirect=/cart` + honest label (defect #1)
-- [ ] Cart drawer: Liquid-computed initial shipping state (defect #11)
-- [ ] Cart drawer: hairline items, dark prices, fetch skeleton
-- [ ] Delete `sections/dty-promo-banner.liquid` + orphaned CSS (defect #6)
+- [x] Collection: neutral filter chips, quiet sort pill, minimal pagination
+- [ ] Predictive search: new tokens + skeleton rows (skeleton lands with Phase 6 primitive)
+- [x] Cart page: threshold `| default: 50000` (defect #2)
+- [x] Cart page: discount form → `/discount/CODE?redirect=/cart` + honest label (defect #1)
+- [x] Cart drawer: Liquid-computed initial shipping state (defect #11)
+- [x] Cart drawer: hairline items, dark prices (done Phases 1-2); fetch skeleton lands in Phase 6
+- [x] Delete `sections/dty-promo-banner.liquid` + orphaned CSS (defect #6)
 
 ## Phase 6 — Motion
 

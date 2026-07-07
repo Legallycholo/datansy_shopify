@@ -17,12 +17,22 @@
     </button>
   </div>
 
+  {%- liquid
+    assign drawer_threshold = settings.free_shipping_threshold | default: 50000 | times: 100
+    assign drawer_remaining = drawer_threshold | minus: cart.total_price
+    assign drawer_pct = cart.total_price | times: 100 | divided_by: drawer_threshold | at_most: 100
+  -%}
   <div class="dty-cart-drawer__shipping-bar" data-shipping-bar>
-    <p class="dty-cart-drawer__shipping-text" data-shipping-text>
-      {{ 'cart.free_shipping_remaining' | t: amount: '$50.000' }}
+    <p class="dty-cart-drawer__shipping-text{% if drawer_remaining <= 0 %} is-achieved{% endif %}" data-shipping-text>
+      {%- if drawer_remaining <= 0 -%}
+        {{ 'cart.free_shipping_achieved' | t }}
+      {%- else -%}
+        {%- capture drawer_remaining_formatted -%}{% render 'dty-money', amount: drawer_remaining %}{%- endcapture -%}
+        {{ 'cart.free_shipping_remaining' | t: amount: drawer_remaining_formatted }}
+      {%- endif -%}
     </p>
     <div class="dty-cart-drawer__shipping-progress">
-      <div class="dty-cart-drawer__shipping-fill" data-shipping-fill style="width: 0%"></div>
+      <div class="dty-cart-drawer__shipping-fill" data-shipping-fill style="width: {{ drawer_pct }}%"></div>
     </div>
   </div>
 

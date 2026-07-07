@@ -54,16 +54,6 @@
 @media (min-width: 768px) { .dty-product-slider__slide { flex: 0 0 calc(33.333% - var(--space-3)); } }
 @media (min-width: 1024px) { .dty-product-slider__slide { flex: 0 0 calc(25% - var(--space-3)); } }
 
-/* Promo banner */
-.dty-promo-banner { background: var(--promo-bg, var(--dty-dark)); color: var(--promo-text, var(--dty-white)); padding: var(--space-8) 0; }
-.dty-promo-banner__inner { display: grid; gap: var(--space-6); align-items: center; }
-@media (min-width: 768px) { .dty-promo-banner__inner { grid-template-columns: 1fr 1fr; } }
-.dty-promo-banner__label { display: inline-block; padding: var(--space-1) var(--space-3); background: var(--dty-yellow); color: var(--dty-dark); font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; border-radius: var(--radius-full); margin-bottom: var(--space-4); }
-.dty-promo-banner__heading { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; margin: 0 0 var(--space-4); }
-.dty-promo-banner__text { opacity: 0.85; margin-bottom: var(--space-6); line-height: 1.6; }
-.dty-promo-banner__image { border-radius: var(--radius-xl); width: 100%; object-fit: cover; aspect-ratio: 16/9; }
-.dty-promo-banner__placeholder { aspect-ratio: 16/9; border-radius: var(--radius-xl); }
-
 /* Featured collections */
 .dty-featured-collections__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
 @media (min-width: 768px) { .dty-featured-collections__grid { grid-template-columns: repeat(3, 1fr); } }
@@ -71,7 +61,7 @@
 .dty-featured-collections__card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(var(--dty-dark-rgb), 0.12); }
 .dty-featured-collections__media img, .dty-featured-collections__media .placeholder-image { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
 .dty-featured-collections__info { padding: var(--space-4) var(--space-5); }
-.dty-featured-collections__title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; margin: 0 0 var(--space-1); }
+.dty-featured-collections__title { font-family: var(--font-body); font-size: var(--text-lg); font-weight: 600; margin: 0 0 var(--space-1); }
 .dty-featured-collections__subtitle { font-size: var(--text-sm); color: var(--dty-text-muted); margin: 0; }
 
 /* Collection page */
@@ -93,7 +83,7 @@
 .dty-collection__filters-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); }
 @media (min-width: 1024px) { .dty-collection__filters-header { display: none; } }
 .dty-collection__filter-group { margin-bottom: var(--space-6); padding-bottom: var(--space-6); border-bottom: 1px solid var(--dty-border); }
-.dty-collection__filter-title { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; margin-bottom: var(--space-3); }
+.dty-collection__filter-title { font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dty-text-muted); margin-bottom: var(--space-3); }
 .dty-collection__filter-list { display: flex; flex-direction: column; gap: var(--space-2); }
 .dty-collection__filter-item label { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); cursor: pointer; }
 .dty-collection__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
@@ -104,7 +94,7 @@
 .dty-collection__pagination { display: flex; justify-content: center; gap: var(--space-2); margin-top: var(--space-10); }
 .dty-collection__pagination a, .dty-collection__pagination span { display: flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 var(--space-3); border-radius: var(--radius-md); font-size: var(--text-sm); font-weight: 600; }
 .dty-collection__pagination a { background: var(--dty-white); border: 1px solid var(--dty-border); color: var(--dty-text); }
-.dty-collection__pagination a:hover { border-color: var(--dty-blue); color: var(--dty-blue); }
+.dty-collection__pagination a:hover { border-color: var(--dty-text-muted); }
 .dty-collection__pagination .current { background: var(--dty-blue); color: var(--dty-white); }
 .dty-collection__empty { text-align: center; padding: var(--space-10); color: var(--dty-text-muted); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
 

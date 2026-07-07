@@ -35,7 +35,7 @@ sentence-case CTAs, calm motion. The work is largely subtractive.
 | 2 | Shared components (card, badges, header/footer, `dty-utils.js`) | M | ✅ Done |
 | 3 | Homepage restructure & restyle | L | ✅ Done (index.json reorder deferred to Phase 9) |
 | 4 | Product page: honest urgency + premium restyle | L | ✅ Done |
-| 5 | Collection, search, cart (defect fixes + restyle) | M | ⬜ |
+| 5 | Collection, search, cart (defect fixes + restyle) | M | ✅ Done (search skeletons land with Phase 6 primitive) |
 | 6 | Motion system | M | ⬜ |
 | 7 | Performance (fonts, icon subset, logos, CSS requests) | S-M | ⬜ |
 | 8 | Accessibility | M | ⬜ |
@@ -48,17 +48,17 @@ Motion/perf/a11y trail page work so they run against final markup.
 
 | # | Defect | Location | Phase | Status |
 |---|---|---|---|---|
-| 1 | Non-functional cart discount form | `sections/main-cart.liquid:69-75` | 5 | ⬜ |
-| 2 | Free-shipping threshold missing `default: 50000` | `sections/main-cart.liquid:19` | 5 | ⬜ |
+| 1 | Non-functional cart discount form | `sections/main-cart.liquid:69-75` | 5 | ✅ Fixed |
+| 2 | Free-shipping threshold missing `default: 50000` | `sections/main-cart.liquid:19` | 5 | ✅ Fixed |
 | 3 | `cart.items_count` locale key — verified present; verify render only | `es.default.json:65` | 9 | ⬜ |
 | 4 | Fake viewer count (`viewer_base`) | `main-product.liquid` | 4 | ✅ Fixed |
 | 5 | Placeholder review stars ("127 reseñas") | `main-product.liquid` | 4 | ✅ Fixed |
-| 6 | Dead section `dty-promo-banner.liquid` | unreferenced | 5 | ⬜ |
+| 6 | Dead section `dty-promo-banner.liquid` | unreferenced | 5 | ✅ Fixed |
 | 7 | Heavy PNG logos/favicons (79/34/32/20 KB) | `assets/` | 7 | ⬜ |
 | 8 | 8 render-blocking stylesheets | `layout/theme.liquid` | 7 | ⬜ |
 | 9 | Amber `#F59E0B` fails text contrast on white | palette-wide | 1+8 | ⬜ |
 | 10 | Marquee/testimonials freeze mid-loop under reduced motion | `dty-home.css` | 6 | ⬜ |
-| 11 | Cart drawer hardcodes `'$50.000'` | `dty-cart-drawer.liquid` | 5 | ⬜ |
+| 11 | Cart drawer hardcodes `'$50.000'` | `dty-cart-drawer.liquid` | 5 | ✅ Fixed |
 
 ## Risks & mitigations
 
