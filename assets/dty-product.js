@@ -32,20 +32,10 @@
       });
     }
 
+    /* Shopify CDN image resize — shared implementation in dty-utils.js
+       (loaded before this file; see theme.liquid script order). */
     function shopifyImageAtWidth(url, width) {
-      if (!url) return '';
-      try {
-        var u = new URL(url, window.location.origin);
-        u.pathname = u.pathname.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)$/i, '$3');
-        u.searchParams.set('width', width);
-        return u.toString();
-      } catch (e) {
-        var clean = url.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)(\?|$)/i, '$3$4');
-        if (/[?&]width=\d+/.test(clean)) {
-          return clean.replace(/([?&])width=\d+/, '$1width=' + width);
-        }
-        return clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'width=' + width;
-      }
+      return window.dtyUtils.imageAtWidth(url, width);
     }
 
     function buildSrcset(url) {

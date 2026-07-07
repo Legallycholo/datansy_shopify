@@ -51,9 +51,9 @@
   justify-content: space-between;
   width: 100%;
   padding: var(--space-4) 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--dty-white);
@@ -315,7 +315,7 @@
 }
 
 .dty-footer__newsletter-heading {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-lg);
   font-weight: 700;
   color: var(--dty-white);

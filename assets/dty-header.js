@@ -6,24 +6,10 @@
 
   var settings = window.dtySettings || {};
 
-  /**
-   * Resize a Shopify CDN image via the modern `?width=` query parameter.
-   * Strips any legacy `_120x` filename suffix so cart thumbnails never 404.
-   */
+  /* Shopify CDN image resize — shared implementation in dty-utils.js
+     (loaded before this file; see theme.liquid script order). */
   function cartImageAtWidth(url, width) {
-    if (!url) return '';
-    try {
-      var u = new URL(url, window.location.origin);
-      u.pathname = u.pathname.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)$/i, '$3');
-      u.searchParams.set('width', width);
-      return u.toString();
-    } catch (e) {
-      var clean = url.replace(/_(\d+)x(\d+)?(\.[a-z0-9]+)(\?|$)/i, '$3$4');
-      if (/[?&]width=\d+/.test(clean)) {
-        return clean.replace(/([?&])width=\d+/, '$1width=' + width);
-      }
-      return clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'width=' + width;
-    }
+    return window.dtyUtils.imageAtWidth(url, width);
   }
 
   /* Graceful fallback for broken images theme-wide. The `error` event does not

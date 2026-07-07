@@ -14,29 +14,29 @@
 
 ## Phase 1 — Design tokens (`assets/dty-base.css`)
 
-- [ ] Add `--text-5xl` / `--text-6xl`; fluid heading clamps
-- [ ] Display tracking `-0.022em`; kill positive tracking except eyebrow labels
-- [ ] Syne restricted to h1/h2/section headings + logo; rest → DM Sans
-- [ ] `.btn` sentence-case, DM Sans; delete shine-sweep `::after`
-- [ ] Add `.btn--secondary` (dark) + `.btn--ghost` (hairline)
-- [ ] Add `--space-28` / `--space-32`; `.dty-section` rhythm (24 desktop / 12 mobile)
-- [ ] Neutral hover shadows (de-tint orange); add `--shadow-dty-rest` hairline
-- [ ] Border-first `.dty-card`; converge with `.dty-surface`
-- [ ] Section labels lose glowing dot → muted
-- [ ] Cart prices orange → dark (`dty-header.css`)
-- [ ] Deprecate `.dty-gradient-text` (grep + replace usages)
-- [ ] Easing tokens `--ease-spring`, `--ease-out-expo`
-- [ ] Grep class parity vs JS DOM strings (`dty-header.js`, `dty-product.js`)
+- [x] Add `--text-5xl` / `--text-6xl`; fluid heading clamps
+- [x] Display tracking `-0.022em`; kill positive tracking except eyebrow labels
+- [x] Syne restricted to h1/h2/section headings + logo; rest → DM Sans
+- [x] `.btn` sentence-case, DM Sans; delete shine-sweep `::after`
+- [x] Add `.btn--secondary` (dark) + `.btn--ghost` (hairline)
+- [x] Add `--space-28` / `--space-32`; `.dty-section` rhythm (24 desktop / 12 mobile)
+- [x] Neutral hover shadows (de-tint orange); add `--shadow-dty-rest` hairline
+- [x] Border-first `.dty-card`; converge with `.dty-surface`
+- [x] Section labels lose glowing dot → muted
+- [x] Cart prices orange → dark (`dty-header.css`)
+- [x] Deprecate `.dty-gradient-text` (grep + replace usages)
+- [x] Easing tokens `--ease-spring`, `--ease-out-expo`
+- [x] Grep class parity vs JS DOM strings (`dty-header.js`, `dty-product.js`)
 
 ## Phase 2 — Shared components
 
-- [ ] Product card border-first restyle (`dty-product-card.liquid`, `dty-catalog.css`)
-- [ ] Keep Vitals/Refresh classes verbatim (`card__heading`, `card__media`, `full-unstyled-link`)
-- [ ] Badge system: amber = sale only (dark text); informational → neutral
-- [ ] Header refinements (mega-menu tokens, search pill)
-- [ ] Footer rhythm + heading demotion
-- [ ] New `assets/dty-utils.js` (shared observer, image helper, reduced-motion flag)
-- [ ] Wire `dty-utils.js` into `theme.liquid`; delegate existing IIFEs
+- [x] Product card border-first restyle (`dty-product-card.liquid`, `dty-catalog.css`)
+- [x] Keep Vitals/Refresh classes verbatim (`card__heading`, `card__media`, `full-unstyled-link`)
+- [x] Badge system: amber = sale only (dark text); informational → neutral
+- [x] Header refinements (mega-menu tokens, search pill)
+- [x] Footer rhythm + heading demotion
+- [x] New `assets/dty-utils.js` (shared observer, image helper, reduced-motion flag)
+- [x] Wire `dty-utils.js` into `theme.liquid`; delegate existing IIFEs
 
 ## Phase 3 — Homepage
 
