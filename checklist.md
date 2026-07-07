@@ -40,15 +40,15 @@
 
 ## Phase 3 — Homepage
 
-- [ ] Hero: remove amber text-glow
-- [ ] Hero: pulsing circles + dot grid → one static subtle radial
-- [ ] Hero: floating cards stop bobbing (hover lift only)
-- [ ] Hero: CTA hierarchy (one orange + one ghost)
-- [ ] Hero: remove scroll-mouse indicator; cap height ~70vh
-- [ ] `dty-sourcing-hubs`: absorb regions via compact flag-row block
-- [ ] Restyle: marquee, category grid, presales, FAQ, coupon CTA (solid pill),
+- [x] Hero: remove amber text-glow
+- [x] Hero: pulsing circles + dot grid → one static subtle radial
+- [x] Hero: floating cards stop bobbing (hover lift only)
+- [x] Hero: CTA hierarchy (one orange + one ghost)
+- [x] Hero: remove scroll-mouse indicator; cap height ~70vh
+- [x] `dty-sourcing-hubs`: absorb regions via compact flag-row block
+- [x] Restyle: marquee, category grid, presales, FAQ, coupon CTA (solid pill),
       testimonials, product slider, featured collections, blog strip
-- [ ] `.dty-reveal` staggers on all sections
+- [x] `.dty-reveal` staggers on all sections
 - [ ] `templates/index.json` reorder (deferred to Phase 9 — sync risk):
       hero → categories → slider_catalog → marquee → slider_offers → featured →
       hubs → presales → testimonials → FAQ → coupon → blog; remove `slider_new` + `dty_regions`

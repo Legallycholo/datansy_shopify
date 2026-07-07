@@ -1,6 +1,6 @@
 <section class="dty-section dty-featured-collections">
   <div class="page-width">
-    <div class="dty-section__header">
+    <div class="dty-section__header dty-reveal">
       {%- if section.settings.label != blank -%}
         <span class="dty-section__label">{{ section.settings.label }}</span>
       {%- endif -%}
@@ -44,7 +44,7 @@
             assign card_image_alt = coll.title
           endif
         -%}
-        <a href="{{ card_url }}" class="dty-featured-collections__card dty-card" {{ block.shopify_attributes }}>
+        <a href="{{ card_url }}" class="dty-featured-collections__card dty-card dty-reveal dty-reveal--delay-{{ forloop.index | modulo: 6 }}" {{ block.shopify_attributes }}>
           <div class="dty-featured-collections__media">
             {%- if card_image -%}
               {{ card_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: card_image_alt }}

@@ -33,7 +33,7 @@ sentence-case CTAs, calm motion. The work is largely subtractive.
 | 0 | Baseline capture & scaffolding | S | ✅ Done (live screenshots blocked by env network policy — see Notes) |
 | 1 | Design-token foundation (`dty-base.css`) | M | ✅ Done |
 | 2 | Shared components (card, badges, header/footer, `dty-utils.js`) | M | ✅ Done |
-| 3 | Homepage restructure & restyle | L | ⬜ |
+| 3 | Homepage restructure & restyle | L | ✅ Done (index.json reorder deferred to Phase 9) |
 | 4 | Product page: honest urgency + premium restyle | L | ⬜ |
 | 5 | Collection, search, cart (defect fixes + restyle) | M | ⬜ |
 | 6 | Motion system | M | ⬜ |

@@ -8,10 +8,7 @@
 ]'>
   <div class="dty-hero__bg" aria-hidden="true">
     <div class="dty-hero__circle dty-hero__circle--1"></div>
-    <div class="dty-hero__circle dty-hero__circle--2"></div>
-    <div class="dty-hero__circle dty-hero__circle--3"></div>
     <div class="dty-hero__gradient"></div>
-    <div class="dty-hero__dots" aria-hidden="true"></div>
   </div>
 
   <div class="page-width dty-hero__outer">
@@ -45,7 +42,7 @@
             </a>
           {%- endif -%}
           {%- if section.settings.cta_flash_url != blank -%}
-            <a href="{{ section.settings.cta_flash_url }}" class="btn btn--accent dty-hero__cta-secondary">
+            <a href="{{ section.settings.cta_flash_url }}" class="btn btn--outline dty-hero__cta-secondary">
               <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
               {{ section.settings.cta_flash_label }}
             </a>
@@ -137,20 +134,17 @@
           </a>
         </div>
 
+        {%- assign fs_threshold = settings.free_shipping_threshold | default: 50000 | times: 100 -%}
         <div class="dty-hero__delivery-badge">
           <span class="material-symbols-outlined">local_shipping</span>
           <div>
             <strong>Envío gratis</strong>
-            <span>en compras sobre $50.000</span>
+            <span>en compras sobre {% render 'dty-money', amount: fs_threshold %}</span>
           </div>
         </div>
       </div>
 
     </div>
-  </div>
-
-  <div class="dty-hero__scroll-indicator" aria-hidden="true">
-    <div class="dty-hero__scroll-mouse"></div>
   </div>
 </section>
 
