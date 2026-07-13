@@ -44,15 +44,13 @@
       loading: logo_loading
   }}
 {%- else -%}
-  {{
-    logo_asset_file
-    | asset_url
-    | image_tag:
-      class: logo_class,
-      alt: shop.name,
-      width: logo_width,
-      loading: logo_loading
-  }}
+  <img
+    src="{{ logo_asset_file | asset_url }}"
+    alt="{{ shop.name | escape }}"
+    class="{{ logo_class }}"
+    width="{{ logo_width }}"
+    loading="{{ logo_loading }}"
+  >
 {%- endif -%}
 
 {%- if wrap_link -%}
