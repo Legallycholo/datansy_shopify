@@ -18,6 +18,10 @@
   assign logo_class = class | default: 'dty-logo'
   assign logo_link_class = link_class | default: 'dty-logo-link'
   assign logo_image = image | default: settings.logo
+  assign logo_asset_file = 'datansy-logo-white.png'
+  if background == 'light'
+    assign logo_asset_file = 'datansy-logo-black.png'
+  endif
   assign wrap_link = link
   if wrap_link == nil
     assign wrap_link = true
@@ -40,9 +44,15 @@
       loading: logo_loading
   }}
 {%- else -%}
-  <span class="dty-logo-text dty-logo-text--{{ background }} {{ logo_class }}" aria-hidden="true">
-    {{ shop.name }}
-  </span>
+  {{
+    logo_asset_file
+    | asset_url
+    | image_tag:
+      class: logo_class,
+      alt: shop.name,
+      width: logo_width,
+      loading: logo_loading
+  }}
 {%- endif -%}
 
 {%- if wrap_link -%}
